@@ -28,7 +28,7 @@ Cloud & DevOps Engineer
 
 ## Local development
 
-Requires Node.js >=22.12.0.
+Requires Node.js >=22.23.4.
 
 ```sh
 npm ci

@@ -1,0 +1,9 @@
+Visible-Human-3d-Models — thoracic and lumbar vertebrae T3–L5
+Seyed Hamidreza Alavi and Malte Asseln (2026), BoneHub.
+Dataset: https://doi.org/10.57967/hf/10464
+Original surfaces: https://huggingface.co/datasets/BoneHub/visible-human-3d-models/tree/9cdfccfc74a42ea657c2adf055513e6371239f49/visible_human_3d_models/CT/Mesh/01_Male/SPINAL_COLUMN
+Aligned Visible Human CT source: Thor E. Andreassen, Donald R. Hume, Landon D. Hamilton, Karen E. Walker, Sean E. Higinbotham and Kevin B. Shelburne (2023), Scientific Data 10, 34. https://doi.org/10.1038/s41597-022-01905-2
+
+CC BY 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Adaptation for this portfolio: fifteen segmented bone surfaces from the male CT series. STL meshes welded, smooth normals and texture coordinates generated, axes reoriented to Y-up, assembly centered and uniformly scaled. Individual vertebral body pivots, Meshopt-compressed GLB, original opal material and artistic motion. No intervertebral disc meshes are present in this scan. The static scene poster is rendered from this adaptation. The mobile preview is a decimated copy of these same surfaces.
+Portfolio edition: the same meshes are stored as gzip-compressed GLB files for native browser decompression.

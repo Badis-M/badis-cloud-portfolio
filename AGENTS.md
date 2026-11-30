@@ -9,7 +9,7 @@
 
 ## Architecture
 
-- Static Astro with TypeScript and native CSS; Node.js >=22.12.0.
+- Static Astro with TypeScript and native CSS; Node.js >=22.23.4.
 - Shared page and SEO metadata: `src/components/PortfolioPage.astro`.
 - English/French wrappers: `src/pages/index.astro` and `src/pages/fr.astro`.
 - Verified content and links: `src/data/portfolioContent.ts`.
@@ -39,7 +39,7 @@
 - Whitespace validation: `git diff --check`.
 - Review both languages at mobile, tablet and desktop sizes before publication.
 - `npm run check` builds and starts preview; it is not a TypeScript-only check.
-- Optional `npx astro check` currently has a known missing Node type for `process` in Playwright configuration; report it honestly rather than adding dependencies silently.
+- Global type validation, including the Playwright configuration: `npm run astro -- check`.
 
 ## Deployment safety
 

@@ -1,0 +1,410 @@
+.descent-sequence {
+  --opening-type:
+    "NB Architekt Std", "NB Architekt Std Regular", "NBArchitektStd-Regular", "Share Tech Mono",
+    monospace;
+  --atmosphere:
+    radial-gradient(ellipse at 93% 5%, #071b22 0%, transparent 65%),
+    radial-gradient(ellipse at 5% 98%, #0d0818 0%, transparent 67%),
+    linear-gradient(135deg, #080d12, #090b10 54%, #101620);
+  position: relative;
+  isolation: isolate;
+  background: #090b10;
+}
+.descent-sequence > .descent {
+  z-index: 1;
+}
+.trefoil-opening {
+  --opening-height: 100vh;
+  --opening-height: 100svh;
+  position: relative;
+  z-index: 0;
+  --intro-travel: 2.7;
+  height: calc(
+    var(--opening-height) * (var(--intro-travel) + 1) +
+      var(--opening-entry-height, var(--opening-height))
+  );
+  margin-bottom: calc(
+    0px - var(--opening-height) - var(--opening-entry-height, var(--opening-height))
+  );
+  pointer-events: none;
+}
+.trefoil-stage {
+  --cut: 116.5%;
+  position: sticky;
+  top: 0;
+  height: var(--opening-height);
+  overflow: hidden;
+  isolation: isolate;
+  color: #eceee8;
+  background: var(--atmosphere);
+}
+.trefoil-opening[data-departed] .trefoil-stage {
+  visibility: hidden;
+}
+.trefoil-suspension,
+.trefoil-dust,
+.trefoil-threads,
+.trefoil-filaments,
+.trefoil-title-shot,
+.trefoil-surface,
+.trefoil-words {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.trefoil-suspension {
+  background:
+    radial-gradient(ellipse 42% 56% at 51% 48%, #10202133, transparent 76%), var(--atmosphere);
+}
+.trefoil-suspension::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 32% 62% at -7% 19%, rgb(79 181 166 / 27%), transparent 88%),
+    radial-gradient(ellipse 28% 54% at 104% 83%, rgb(123 101 166 / 23%), transparent 90%);
+  opacity: var(--studio-light, 0);
+}
+.trefoil-dust {
+  background-image:
+    radial-gradient(1px 1px at 19% 67%, #a2bbb755 60%, transparent),
+    radial-gradient(1px 1px at 73% 21%, #a4bfb733 60%, transparent);
+  background-size:
+    169px 199px,
+    237px 157px;
+  transform: translateY(var(--parallax, 0px));
+}
+.trefoil-title-shot {
+  background: var(--atmosphere);
+  clip-path: polygon(0 var(--cut), 100% calc(var(--cut) - 10%), 100% 100%, 0 100%);
+}
+.trefoil-words {
+  mask-image: linear-gradient(transparent 5%, black 17%);
+}
+.trefoil-stage[data-knot-renderer] .trefoil-words {
+  opacity: 0;
+}
+.trefoil-words > div {
+  position: absolute;
+  top: 49%;
+  left: 15%;
+  transform: translateY(calc(-50% + var(--title-drift, 0px)));
+  font: 400 clamp(36px, 8.2vw, 10rem)/0.96 var(--opening-type);
+  letter-spacing: -0.045em;
+}
+.trefoil-sprite {
+  position: absolute;
+  left: 50%;
+  top: 50.4%;
+  aspect-ratio: 1;
+  width: calc(var(--opening-height) * var(--diameter, 0.3052));
+  transform: translate(-50%, -50%);
+}
+.trefoil-sprite {
+  background: url("./bm-glass-front.webp") center / contain no-repeat;
+}
+.trefoil-stage[data-emblem-frames] .trefoil-sprite,
+.trefoil-stage[data-emblem-frames] .trefoil-sprite::after {
+  background: url("./bm-glass-rotation.webp") no-repeat;
+  background-size: 800% 600%;
+}
+.trefoil-stage[data-emblem-frames] .trefoil-sprite::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: var(--next-pose, 0% 0%);
+  opacity: var(--mix, 0);
+}
+.trefoil-large {
+  --diameter: 0.88;
+  top: 50.4%;
+}
+.trefoil-stage[data-knot-renderer] .trefoil-threads,
+.trefoil-stage[data-knot-renderer] .trefoil-sprite {
+  display: none;
+}
+.trefoil-cue {
+  position: absolute;
+  bottom: max(4%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: #c5d0ca;
+  opacity: var(--cue-opacity, 1);
+}
+.trefoil-stage[data-hide-cue] .trefoil-cue {
+  visibility: hidden;
+}
+
+#trefoil-overview {
+  position: absolute;
+  top: calc(63% - var(--opening-height) * 0.63);
+}
+.descent-entry-content {
+  display: contents;
+}
+/* The gallery is framed before it is uncovered. Its top edge never slides into view. */
+.descent-sequence[data-trefoil-handoff] > .descent {
+  background: transparent;
+}
+.descent-sequence[data-trefoil-handoff] > .descent::before {
+  visibility: hidden;
+}
+.descent-sequence[data-trefoil-handoff] > .descent .descent-view {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  background: var(--atmosphere);
+  clip-path: polygon(
+    0 var(--gallery-left, 130vh),
+    100% var(--gallery-right, 105vh),
+    100% 100%,
+    0 100%
+  );
+}
+.descent-sequence[data-trefoil-handoff] .descent[data-world-panels] .panel-viewport {
+  clip-path: polygon(
+    0 calc(var(--gallery-left) - var(--panel-safe-top)),
+    100% calc(var(--gallery-right) - var(--panel-safe-top)),
+    100% 100%,
+    0 100%
+  );
+}
+.descent-sequence[data-trefoil-handoff] .descent-entry-content {
+  position: fixed;
+  inset: 0;
+  display: block;
+  visibility: hidden;
+  clip-path: polygon(
+    0 min(var(--title-cut), var(--gallery-left)),
+    100% min(calc(var(--title-cut) - 10svh), var(--gallery-right)),
+    100% var(--gallery-right),
+    0 var(--gallery-left)
+  );
+}
+.descent-sequence[data-trefoil-handoff][data-overview-visible] .descent-entry-content {
+  visibility: visible;
+}
+.descent-sequence[data-trefoil-handoff="opening"] {
+  --fold-left: var(--title-cut);
+  --fold-right: calc(var(--title-cut) - var(--opening-height, 100svh) * 0.1);
+}
+.descent-sequence[data-trefoil-handoff="reveal"] {
+  --fold-left: var(--gallery-left);
+  --fold-right: var(--gallery-right);
+}
+/* These grazing lights span both shots, so the diagonal never cuts across them. */
+.descent-sequence:is([data-trefoil-handoff="opening"], [data-trefoil-handoff="reveal"])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 32% 44% at 0% 16%, rgb(95 151 166 / 12%), transparent 85%),
+    radial-gradient(ellipse 26% 50% at 102% 68%, rgb(104 141 151 / 8%), transparent 84%);
+  opacity: var(--peripheral-light, 0);
+}
+.trefoil-filter-defs {
+  position: absolute;
+  pointer-events: none;
+}
+.trefoil-sprite {
+  filter: brightness(var(--glass-light, 1));
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .trefoil-opening:not([data-static]) .trefoil-small {
+    --diameter: 2;
+    --glass-light: 0.085;
+  }
+  .trefoil-opening:not([data-static]) .trefoil-stage {
+    --cue-opacity: 0;
+  }
+  .trefoil-opening:not([data-static]) .trefoil-threads:not([data-ready]) {
+    visibility: hidden;
+  }
+}
+.trefoil-optical-source {
+  display: contents;
+}
+.descent-sequence[data-trefoil-handoff="opening"] .trefoil-stage {
+  background: transparent;
+  filter: url("#trefoil-opening-fold");
+}
+.descent-sequence[data-trefoil-handoff="opening"] .trefoil-stage > .trefoil-optical-source {
+  display: block;
+  position: absolute;
+  inset: 0;
+  /* The shared canvas already holds both shots. Encode the edge in alpha and restore opacity in the filter. */
+  mask-image: linear-gradient(
+    var(--fold-bearing),
+    black calc(50% + var(--fold-offset)),
+    rgb(0 0 0 / 87.5%) calc(50% + var(--fold-offset))
+  );
+}
+.descent-sequence[data-trefoil-handoff="reveal"] .trefoil-optical-source {
+  position: absolute;
+  inset: 0;
+  display: block;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(var(--gallery-right) + 12px),
+    0 calc(var(--gallery-left) + 12px)
+  );
+}
+.descent-sequence[data-trefoil-handoff="reveal"] .trefoil-stage {
+  background: transparent;
+}
+/* This two-level alpha guide also gives sparse copy a solid silhouette. The filter removes it at output. */
+.descent-sequence[data-trefoil-handoff="reveal"] .descent-entry-content .trefoil-optical-source {
+  background: rgb(0 0 0 / 0.8%);
+}
+/* Refract the outgoing layers together at the cut; the incoming card occludes the bevel. */
+.descent-sequence[data-trefoil-handoff="reveal"] .trefoil-stage,
+.descent-sequence[data-trefoil-handoff="reveal"] .descent-entry-content {
+  filter: url("#trefoil-optical-fold");
+}
+.descent-sequence:is([data-trefoil-handoff="opening"], [data-trefoil-handoff="reveal"])::after {
+  content: "";
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  inset: auto 0;
+  top: var(--fold-left);
+  height: 16px;
+  transform-origin: top left;
+  transform: skewY(atan2(calc(var(--fold-right) - var(--fold-left)), 100vw)) translateY(-100%);
+  background: linear-gradient(
+    transparent 52%,
+    rgb(255 255 255 / 15%) 67%,
+    transparent 78%,
+    rgb(0 0 0 / 13%) 92%,
+    transparent
+  );
+  mix-blend-mode: soft-light;
+}
+.descent-sequence[data-trefoil-handoff] .descent-copy {
+  position: absolute;
+  top: 50%;
+  left: 73%;
+  right: 4%;
+  transform: translateY(-50%);
+}
+.descent-sequence[data-trefoil-handoff] .descent-copy h1 {
+  font-size: clamp(1.4rem, 2.1vw, 2.6rem);
+  margin: 0.7rem 0;
+}
+.descent-sequence[data-trefoil-handoff] .descent-deck {
+  font-size: clamp(0.83rem, 0.98vw, 1.03rem);
+}
+.descent-sequence[data-trefoil-handoff] .descent-kicker {
+  font-size: 0.65rem;
+}
+.descent-sequence[data-trefoil-handoff] .strates-actions {
+  margin-top: 0.8rem;
+}
+@media (max-width: 730px) {
+  .trefoil-opening {
+    --intro-travel: 3;
+  }
+  .trefoil-words > div {
+    left: 7%;
+    font-size: 12.8vw;
+    top: 24%;
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-copy {
+    left: 7%;
+    right: 7%;
+    top: auto;
+    bottom: 5%;
+    transform: none;
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-bottom {
+    bottom: 0;
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-copy h1 em {
+    display: inline;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .trefoil-words > div {
+    left: 5%;
+    top: 50%;
+    font-size: clamp(1.9rem, 6vw, 3.3rem);
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-copy {
+    left: 69%;
+    right: 2.5%;
+    top: max(4rem, 18%);
+    bottom: auto;
+    transform: none;
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-copy h1 {
+    margin: 0.35rem 0;
+    font-size: 1.2rem;
+  }
+  .descent-sequence[data-trefoil-handoff] .strates-actions {
+    margin-top: 0.35rem;
+    gap: 0;
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-copy .action-link {
+    padding-inline: 0.65rem;
+    min-height: 44px;
+  }
+  .descent-sequence[data-trefoil-handoff] .descent-bottom {
+    inset-inline: 3% 38%;
+    bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  #trefoil-overview {
+    top: 100%;
+  }
+}
+.trefoil-opening[data-static] #trefoil-overview {
+  top: 100%;
+}
+.trefoil-opening[data-static] {
+  height: var(--opening-height);
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .trefoil-opening {
+    height: var(--opening-height);
+    margin-bottom: 0;
+  }
+  .trefoil-stage {
+    position: relative;
+  }
+  .trefoil-title-shot,
+  .trefoil-surface {
+    display: none;
+  }
+  .trefoil-small {
+    top: 50.4% !important;
+    width: min(calc(var(--opening-height) * 0.3052), 64.85vw);
+    filter: brightness(1);
+    background-position: 0% 0% !important;
+  }
+  .trefoil-small::after {
+    display: none;
+  }
+  .trefoil-stage .trefoil-cue,
+  .trefoil-stage[data-hide-cue] .trefoil-cue {
+    visibility: visible;
+    opacity: 1;
+  }
+}

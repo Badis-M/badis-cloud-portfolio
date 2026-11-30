@@ -5,7 +5,7 @@ const externalLinks = {
   github: "https://github.com/Badis-M",
   linkedin: "https://www.linkedin.com/in/merakchi",
   consulting: "https://consulting.badismerakchi.com/",
-  cv: "/Badis_Freelance.pdf",
+  cv: "/Badis_Cloud_AI.pdf",
   featuredRepository: "https://github.com/Badis-M/aws-eks-platform-golden-path",
   azureMigration: "https://github.com/Badis-M/azure-legacy-app-migration-lab",
   awsEphemeralWebPlatform: "https://github.com/Badis-M/aws-ephemeral-web-platform",
@@ -37,7 +37,7 @@ test.describe("Portfolio", () => {
   });
 
   test("English homepage loads and main buttons point to the expected URLs", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#profile");
 
     await expect(page).toHaveTitle(/Badis Merakchi/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Senior Cloud & DevOps Consultant");
@@ -53,7 +53,8 @@ test.describe("Portfolio", () => {
     await page.getByRole("link", { name: "FR", exact: true }).click();
 
     await expect(page).toHaveURL(/\/fr\/?$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Senior Cloud & DevOps Consultant");
+    await page.goto("/fr/#profile");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Consultant senior Cloud & DevOps");
 
     await expect(page.getByRole("link", { name: "Télécharger le CV" })).toHaveAttribute("href", externalLinks.cv);
     await expect(page.getByRole("link", { name: "GitHub ↗" }).first()).toHaveAttribute("href", externalLinks.github);
@@ -95,16 +96,17 @@ test.describe("Portfolio", () => {
   });
 
   test("English page presents professional delivery in one section", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#experience");
 
-    await expect(page.locator("#experience").getByRole("heading", { name: "Senior Cloud Consultant", exact: true })).toBeVisible();
-    await expect(page.locator(".experience-heading .date-badge")).toHaveText("2022 – 2026");
-    await expect(page.locator(".featured-client-engagement")).toContainText("Avaloq");
-    const clientEngagements = page.locator(".client-engagement-grid");
+    await expect(page.locator("#experience .role-line").filter({ hasText: "Senior Cloud Consultant" })).toBeVisible();
+    await expect(page.locator(".role-line span")).toHaveText("2022 – 2026");
+    await expect(page.locator("#client-avaloq")).toContainText("Avaloq");
+    const clientEngagements = page.locator(".case-index");
     for (const client of ["Rothschild", "Swissquote", "Corner Bank", "LEMO", "IEC"]) {
       await expect(clientEngagements).toContainText(client);
     }
 
+    await page.goto("/#skills");
     const professionalDelivery = page.locator("#skills");
     await expect(professionalDelivery.getByRole("heading", { name: "Technical expertise" })).toBeVisible();
     for (const tool of ["Kubernetes", "EKS", "AKS", "Prometheus", "Grafana", "ServiceMonitor"]) {
@@ -114,16 +116,17 @@ test.describe("Portfolio", () => {
   });
 
   test("French page presents professional delivery in one section", async ({ page }) => {
-    await page.goto("/fr");
+    await page.goto("/fr/#experience");
 
-    await expect(page.locator("#experience").getByRole("heading", { name: "Senior Cloud Consultant", exact: true })).toBeVisible();
-    await expect(page.locator(".experience-heading .date-badge")).toHaveText("2022 – 2026");
-    await expect(page.locator(".featured-client-engagement")).toContainText("Avaloq");
-    const clientEngagements = page.locator(".client-engagement-grid");
+    await expect(page.locator("#experience .role-line").filter({ hasText: "Senior Cloud Consultant" })).toBeVisible();
+    await expect(page.locator(".role-line span")).toHaveText("2022 – 2026");
+    await expect(page.locator("#client-avaloq")).toContainText("Avaloq");
+    const clientEngagements = page.locator(".case-index");
     for (const client of ["Rothschild", "Swissquote", "Corner Bank", "LEMO", "IEC"]) {
       await expect(clientEngagements).toContainText(client);
     }
 
+    await page.goto("/fr/#skills");
     const professionalDelivery = page.locator("#skills");
     await expect(professionalDelivery.getByRole("heading", { name: "Expertise technique" })).toBeVisible();
     for (const tool of ["Kubernetes", "EKS", "AKS", "Prometheus", "Grafana", "ServiceMonitor"]) {
@@ -136,8 +139,8 @@ test.describe("Portfolio", () => {
     await page.setViewportSize({ width: 390, height: 844 });
 
     for (const path of ["/", "/fr"]) {
-      await page.goto(path);
-      await expect(page.locator("#experience").getByRole("heading", { name: "Senior Cloud Consultant", exact: true })).toBeVisible();
+      await page.goto(path + "#experience");
+      await expect(page.locator("#experience .role-line").filter({ hasText: "Senior Cloud Consultant" })).toBeVisible();
 
       const hasHorizontalOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -147,45 +150,29 @@ test.describe("Portfolio", () => {
     }
   });
 
-  test("English page section navigation targets the expected anchors", async ({ page }) => {
-    await page.setViewportSize({ width: 1600, height: 900 });
-    await page.goto("/");
-
-    await page.getByRole("link", { name: "Skills" }).click();
-    await expect(page).toHaveURL(/#skills/);
-
-    await page.getByRole("link", { name: "Experience" }).click();
-    await expect(page).toHaveURL(/#experience/);
-
-    await page.getByRole("link", { name: "Projects", exact: true }).click();
-    await expect(page).toHaveURL(/#projects/);
-
-    await page.getByRole("link", { name: "Contact" }).click();
-    await expect(page).toHaveURL(/#contact/);
-  });
-
-  test("French page section navigation targets the expected anchors", async ({ page }) => {
-    await page.setViewportSize({ width: 1600, height: 900 });
-    await page.goto("/fr");
-
-    await page.getByRole("link", { name: "Compétences" }).click();
-    await expect(page).toHaveURL(/#skills/);
-
-    await page.getByRole("link", { name: "Expérience" }).click();
-    await expect(page).toHaveURL(/#experience/);
-
-    await page.getByRole("link", { name: "Projets", exact: true }).click();
-    await expect(page).toHaveURL(/#projects/);
-
-    await page.getByRole("link", { name: "Contact" }).click();
-    await expect(page).toHaveURL(/#contact/);
-  });
+  for (const [path, backLabel] of [
+    ["/fr/", "Retour à la galerie"],
+    ["/", "Back to gallery"],
+  ] as const) {
+    test(`floating back button returns to the gallery from a direct link (${path})`, async ({ page }) => {
+      await page.goto(path + "#experience");
+      const room = page.locator("#gallery-room");
+      const back = room.getByRole("button", { name: backLabel, exact: true });
+      await expect(back).toBeVisible();
+      await expect(room.locator(".language-switch, .room-toolbar")).toHaveCount(0);
+      await room.evaluate(el => el.scrollTo(0, el.scrollHeight));
+      await expect(back).toBeInViewport();
+      await back.click();
+      await expect(page.locator("#gallery-room")).toBeHidden();
+      await expect(page.locator("#station-experience a")).toBeFocused();
+    });
+  }
 
   test("English project buttons point to the expected URLs", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#projects");
 
-    await expect(page.locator(`a[href="${externalLinks.featuredRepository}"]`)).toHaveText("View featured repository →");
-    await expect(page.locator(`a[href="${externalLinks.azureMigration}"]`)).toHaveText("View featured repository →");
+    await expect(page.locator(`a[href="${externalLinks.featuredRepository}"]`)).toHaveText("View repository ↗");
+    await expect(page.locator(`a[href="${externalLinks.azureMigration}"]`)).toHaveText("View repository ↗");
     await expect(page.locator(`a[href="${externalLinks.awsEphemeralWebPlatform}"]`)).toHaveCount(0);
     await expect(page.locator(`a[href="${externalLinks.awsEksLandingZone}"]`)).toHaveCount(0);
     await expect(page.locator(`a[href="${externalLinks.pokedexLive}"]`)).toHaveCount(0);
@@ -195,10 +182,10 @@ test.describe("Portfolio", () => {
   });
 
   test("French project buttons point to the expected URLs", async ({ page }) => {
-    await page.goto("/fr");
+    await page.goto("/fr/#projects");
 
-    await expect(page.locator(`a[href="${externalLinks.featuredRepository}"]`)).toHaveText("Voir le repository →");
-    await expect(page.locator(`a[href="${externalLinks.azureMigration}"]`)).toHaveText("Voir le repository →");
+    await expect(page.locator(`a[href="${externalLinks.featuredRepository}"]`)).toHaveText("Voir le dépôt ↗");
+    await expect(page.locator(`a[href="${externalLinks.azureMigration}"]`)).toHaveText("Voir le dépôt ↗");
     await expect(page.locator(`a[href="${externalLinks.awsEphemeralWebPlatform}"]`)).toHaveCount(0);
     await expect(page.locator(`a[href="${externalLinks.awsEksLandingZone}"]`)).toHaveCount(0);
     await expect(page.locator(`a[href="${externalLinks.pokedexLive}"]`)).toHaveCount(0);
@@ -207,32 +194,26 @@ test.describe("Portfolio", () => {
     await expect(page.locator(`a[href="${externalLinks.kubernetesVisualOpsRepository}"]`)).toHaveCount(0);
   });
 
-  test("client view switches the grid independently of Avaloq with the keyboard in FR and EN", async ({ page }) => {
+  test("each client case opens in the experience screen and keeps its technical details", async ({ page }) => {
     for (const path of ["/", "/fr/"]) {
-      await page.goto(path);
-      const outcomes = page.getByRole("radio", { name: path === "/" ? "Outcomes" : "Réalisations" });
-      const technologies = page.getByRole("radio", { name: "Technologies", exact: true });
-      await expect(outcomes).toBeChecked();
-      await expect(page.locator(".mission-outcome:visible")).toHaveCount(5);
-      await expect(page.locator(".mission-technical:visible")).toHaveCount(0);
-      await expect(page.locator(".featured-client-engagement")).toContainText(path === "/" ? "three environments" : "trois environnements");
-      await outcomes.focus();
-      await page.keyboard.press("ArrowRight");
-      await expect(technologies).toBeChecked();
-      await expect(page.locator(".mission-outcome:visible")).toHaveCount(0);
-      await expect(page.locator(".mission-technical:visible")).toHaveCount(5);
-      const avaloqDetails = page.locator(".featured-client-details");
-      await expect(avaloqDetails).not.toHaveAttribute("open", "");
-      await avaloqDetails.locator("summary").click();
-      await expect(page.locator(".featured-client-highlights")).toBeVisible();
-      await expect(page.locator(".featured-client-highlights")).toContainText(
-        path === "/" ? "Kubernetes cluster administration" : "Administration de clusters Kubernetes",
-      );
-      await technologies.focus();
-      await page.keyboard.press("ArrowLeft");
-      await expect(outcomes).toBeChecked();
-      await expect(avaloqDetails).toHaveAttribute("open", "");
-      await expect(page.locator(".mission-outcome:visible")).toHaveCount(5);
+      await page.goto(path + "#experience");
+      const first = page.locator("#client-avaloq");
+      await expect(first).toContainText(path === "/" ? "three environments" : "trois environnements");
+      await first.locator("summary").press("Enter");
+      await expect(first.locator(".detail-points")).toBeVisible();
+      for (const link of await page.locator(".case-index a").all()) {
+        await link.press("Enter");
+        const hash = await link.getAttribute("href");
+        const selected = page.locator(".client-case:visible");
+        await expect(selected).toHaveCount(1);
+        await expect(selected).toHaveAttribute("id", hash!.slice(1));
+        await expect(link).toHaveAttribute("aria-current", "true");
+        await expect(selected.locator(".detail-points li").first()).toHaveCount(1);
+      }
+      await page.reload();
+      await expect(page.locator("#client-iec")).toBeVisible();
+      await page.locator(".case-index a").first().click();
+      await expect(first.locator(".detail-points")).toContainText(path === "/" ? "Kubernetes cluster administration" : "Administration de clusters Kubernetes");
     }
   });
 
@@ -247,9 +228,9 @@ test.describe("Portfolio", () => {
     for (const path of ["/", "/fr/"]) {
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
-        await page.goto(path);
+        await page.goto(path + "#profile");
         await expect(page.locator(".hero-teaching")).toContainText(
-          path === "/" ? "leading workshops" : "animer des workshops",
+          path === "/" ? "leading workshops" : "atelier avec des équipes techniques",
         );
         await expect(page.locator(".hero-teaching")).toContainText(
           path === "/" ? "I develop Infra Academy" : "Je développe Infra Academy",
@@ -285,10 +266,10 @@ test.describe("Portfolio", () => {
   test("OpenClaw preview opens and closes in place", async ({ page }) => {
     for (const [path, width, closeLabel] of [["/fr/", 390, "Fermer"], ["/", 1440, "Close"]] as const) {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(path);
+      await page.goto(path + "#projects");
       const originalUrl = page.url();
       const trigger = page.locator("[data-openclaw-preview]");
-      const preview = page.getByRole("dialog");
+      const preview = page.locator("#openclaw-preview");
       await trigger.click();
       await expect(preview).toBeVisible();
       await expect(preview.getByRole("button", { name: closeLabel })).toBeFocused();
@@ -311,18 +292,18 @@ test.describe("Portfolio", () => {
     }
   });
 
-  test("editorial theme uses local fonts and works without JavaScript", async ({ browser, request }) => {
-    for (const font of ["instrument-serif-regular.ttf", "instrument-serif-italic.ttf", "manrope-variable.ttf"]) {
+  test("screen interiors use the gallery fonts and work without JavaScript", async ({ browser, request, baseURL }) => {
+    for (const font of ["share-tech-mono.woff2", "manrope-variable.woff2"]) {
       expect((await request.get(`/fonts/${font}`)).ok()).toBeTruthy();
     }
-    const context = await browser.newContext({ javaScriptEnabled: false });
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     try {
       const page = await context.newPage();
       for (const path of ["/", "/fr/"]) {
-        await page.goto(`http://127.0.0.1:4321${path}`);
-        await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
-        await expect(page.locator("h1")).toHaveCSS("font-family", /Instrument Serif/);
-        await expect(page.locator("h1 em")).toHaveText("Consultant");
+        await page.goto(path);
+        await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+        await expect(page.locator("h1")).toHaveCSS("font-family", /Share Tech Mono/);
+        await expect(page.locator("h1")).toHaveText(path === "/" ? "Senior Cloud & DevOps Consultant" : "Consultant senior Cloud & DevOps");
         await expect(page.locator(".availability-label")).toBeVisible();
         await expect(page.locator(".project-details").first()).toHaveAttribute("open", "");
         await page.locator(".project-details summary").first().click();
@@ -337,14 +318,14 @@ test.describe("Portfolio", () => {
 
   test("new design preserves bilingual proof and accessible project details", async ({ page }) => {
     for (const path of ["/", "/fr/"]) {
-      await page.goto(path);
+      await page.goto(path + "#profile");
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.locator(".hero-facts")).toContainText("Lausanne");
       await expect(page.locator(".hero-facts")).toContainText("C1");
       await expect(page.locator("#education")).toContainText("Dublin City University");
       await expect(page.locator("#experience")).toContainText("Amazon EKS");
-      await expect(page.locator(".featured-client-engagement")).not.toContainText("AKS");
-      const clientCards = page.locator(".client-engagement-card:not(.cross-client-delivery)");
+      await expect(page.locator("#client-avaloq")).not.toContainText("AKS");
+      const clientCards = page.locator(".client-case:not(#client-avaloq)");
       await expect(clientCards).toHaveCount(5);
       for (const card of await clientCards.all()) {
         const pointCount = await card.locator("li").count();
@@ -352,6 +333,7 @@ test.describe("Portfolio", () => {
         expect(pointCount).toBeLessThanOrEqual(4);
       }
       await expect(page.locator(".hero a", { hasText: "Consulting" })).toHaveAttribute("href", externalLinks.consulting);
+      await page.goto(path + "#projects");
       const details = page.locator(".project-details").first();
       for (const projectDetails of await page.locator(".project-details").all()) {
         await expect(projectDetails).toHaveAttribute("open", "");
@@ -371,11 +353,15 @@ test.describe("Portfolio", () => {
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(path);
+        await expect(page.locator(".trefoil-stage")).toBeVisible();
+        await expect(page.locator(".screen-stop")).toHaveCount(6);
+        await page.screenshot({ path: testInfo.outputPath(`gallery-${width}-${path === "/" ? "en" : "fr"}.png`) });
+        await page.goto(path + "#profile");
         await page.evaluate(() => document.fonts.ready);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
-        await expect(page.locator(".main-nav")).toBeVisible();
+        await expect(page.locator("#gallery-room .gallery-return")).toBeVisible();
         const language = path === "/" ? "en" : "fr";
-        await page.screenshot({ path: testInfo.outputPath(`${language}-${width}.png`), fullPage: true });
+        await page.screenshot({ path: testInfo.outputPath(`${language}-${width}.png`), fullPage: false });
         await page.locator(".hero").screenshot({ path: testInfo.outputPath(`${language}-${width}-hero.png`) });
       }
     }
@@ -395,4 +381,79 @@ test.describe("Portfolio", () => {
     expect(socialImage.ok()).toBeTruthy();
     expect(socialImage.headers()["content-type"]).toContain("image/png");
   });
+});
+
+test("gallery cards reveal their screen in place and restore the gallery on Back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", "/fr/"]) {
+    await page.goto(path);
+    const initialDocument = await page.evaluate(() => performance.timeOrigin);
+    for (const id of ["profile", "experience", "skills", "projects", "education", "contact"]) {
+      const link = page.locator(`#station-${id} a`);
+      await link.click();
+      const room = page.locator("#gallery-room");
+      await expect(room).toBeVisible();
+      await expect(room).toHaveAttribute("data-screen", id);
+      await expect(room.locator(".gallery-return")).toBeVisible();
+      await expect(room.locator(".screen-title:visible")).toHaveCSS("font-family", /Share Tech Mono/);
+      const overflow = await room.evaluate(el => el.scrollWidth - el.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+      expect(await page.evaluate(() => performance.timeOrigin)).toBe(initialDocument);
+      await expect(room.locator(`section#${id}`)).toBeVisible();
+      await expect(room.locator("main > section:visible")).toHaveCount(1);
+      await page.keyboard.press("Escape");
+      await expect(room).toBeHidden();
+      await expect(link).toBeFocused();
+    }
+  }
+});
+
+test("mobile touch opens a card and returns to the gallery language switch", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  try {
+    const page = await ctx.newPage();
+    await page.goto("/fr/");
+    const link = page.locator("#station-profile a");
+    await link.tap();
+    await expect(link).toHaveAttribute("data-preview", "");
+    await expect(page.locator("#gallery-room")).toBeHidden();
+    await link.tap();
+    await expect(page.locator("#gallery-room #profile")).toBeVisible();
+    await page.locator("#gallery-room .gallery-return").tap();
+    await expect(page.locator("#gallery-room")).toBeHidden();
+    await page.locator(".gallery-header").getByRole("link", { name: "EN", exact: true }).tap();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("each glass preview moves its own page diagonally under a fixed title", async ({ page }) => {
+  // Exercise the native pending view deterministically, before the model is available.
+  await page.route("**/models/spine*.gz", route => route.abort());
+  for (const path of ["/", "/fr/"]) {
+    await page.goto(path);
+    await page.keyboard.press("Tab");
+    for (const card of await page.locator(".section-panel a").all()) {
+      await card.focus();
+      await expect(card).toHaveAttribute("data-preview", "");
+      await expect(card.locator(".preview-subject strong")).toHaveCount(4);
+      const delta = await card.evaluate(link => {
+        const board = link.querySelector<HTMLElement>(".preview-board")!;
+        const title = link.querySelector<SVGSVGElement>(".showcase-foil svg")!;
+        const move = board.getAnimations()[0]!;
+        move.pause();
+        move.currentTime = 0;
+        const start = board.getBoundingClientRect(), ink = title.getBoundingClientRect();
+        move.currentTime = 11000;
+        const end = board.getBoundingClientRect(), finalInk = title.getBoundingClientRect();
+        return { x: end.x - start.x, y: end.y - start.y, titleX: finalInk.x - ink.x, titleY: finalInk.y - ink.y };
+      });
+      expect(delta.x).toBeLessThan(-10);
+      expect(delta.y).toBeLessThan(-10);
+      expect(delta.titleX).toBe(0);
+      expect(delta.titleY).toBe(0);
+    }
+  }
 });

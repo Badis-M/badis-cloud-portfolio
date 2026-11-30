@@ -1,0 +1,75 @@
+---
+import OpticalFold from "./OpticalFold.astro";
+import { emblemWireAnchors, wireSvgPath } from "./suspension-path";
+import "./trefoil-opening.css";
+interface Props { language: string }
+const { language } = Astro.props;
+const restingThreads = emblemWireAnchors.map(anchor =>
+  wireSvgPath(anchor, { yaw: 0, size: 0.273 / (0.75 * 1.125), center: 0.504 }, 0, 1)
+);
+---
+<div class="trefoil-opening">
+  <span id="trefoil-overview" aria-hidden="true" />
+  <svg
+    width="0"
+    height="0"
+    class="trefoil-filter-defs"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <OpticalFold opening />
+      <OpticalFold />
+    </defs>
+  </svg>
+  <div class="trefoil-stage">
+    <div class="trefoil-optical-source">
+      <div class="trefoil-suspension" aria-hidden="true">
+        <div class="trefoil-dust" />
+        <svg
+          class="trefoil-threads"
+          viewBox="-100 0 200 1000"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <defs>
+            <linearGradient
+              id="trefoil-thread"
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+              gradientUnits="objectBoundingBox"
+            >
+              <stop stop-color="#abc4c0" stop-opacity=".10" />
+              <stop offset=".24" stop-color="#abbaad" stop-opacity=".52" />
+              <stop offset=".55" stop-color="#ab9ac6" stop-opacity=".36" />
+              <stop offset="1" stop-color="#91b7b4" stop-opacity=".08" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#trefoil-thread)" fill="none" stroke-width="1.5">
+            {restingThreads.map((d) => (
+              <path d={d} />
+            ))}
+          </g>
+        </svg>
+        <canvas class="trefoil-filaments" aria-hidden="true" />
+        <div class="trefoil-sprite trefoil-small" />
+      </div>
+      <div class="trefoil-title-shot" aria-hidden="true">
+        <div class="trefoil-words">
+          <div>
+            CLOUD
+            <br />
+            &amp; DEVOPS
+          </div>
+        </div>
+        <div class="trefoil-sprite trefoil-large" />
+      </div>
+      <canvas class="trefoil-surface" aria-hidden="true" />
+    </div>
+    <a class="trefoil-cue" href="#trefoil-overview">
+      {language === "fr" ? "Défiler" : "Scroll"}
+      <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+</div>

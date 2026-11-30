@@ -1,0 +1,71 @@
+---
+import { portfolioContent, portfolioLinks, learningPlatforms } from "../../data/portfolioContent";
+import { portfolioPresentation, education, certifications, earlierExperiences } from "../../data/portfolioPresentation";
+import emblem from "./bm-glass-front.webp";
+import { screenWordmark } from "./screen-preview";
+
+interface Props {
+  language: "fr" | "en";
+  screen: "profile" | "experience" | "skills" | "projects" | "education" | "contact";
+  title: string;
+  foilOnly?: boolean;
+}
+const { language, screen, title, foilOnly } = Astro.props;
+const page = portfolioContent[language];
+const ui = portfolioPresentation[language];
+const academy = learningPlatforms[language];
+const fr = language === "fr";
+const [available, location] = ui.status.split(" — ");
+type Subject = { title: string; copy: string; caption?: string; image?: string };
+function getSubjects(): Subject[] {
+  switch (screen) {
+    case "profile": return [
+      { caption: "Badis Merakchi", title: fr ? "Consultant senior Cloud & DevOps" : ui.role, copy: ui.value },
+      { image: emblem.src, title: available, copy: location },
+      { title: fr ? "Transmettre sur le terrain" : "Teaching through practice", copy: page.hero.teachingLead },
+      { caption: ui.locationLabel, title: ui.location, copy: ui.focus },
+    ];
+    case "experience": return [
+      { caption: "Oracle · " + page.experienceSection.oracleLocation, title: fr ? "Missions en Suisse" : "Client work in Switzerland", copy: "Senior Cloud Consultant · " + page.experienceSection.oraclePeriod },
+      ...page.clientEngagements.slice(0, 2).map(client => ({ caption: client.client, title: client.title, copy: client.outcome })),
+      { caption: ui.earlier, title: earlierExperiences[0][language], copy: earlierExperiences[0].company },
+    ];
+    case "skills": return ui.skills.slice(0, 4).map(skill => ({
+      title: skill.title, copy: skill.tools.join(" · "),
+    }));
+    case "projects": return [
+      { title: academy.projectsTitle, copy: academy.projectsLead },
+      { image: learningPlatforms.academy.image, title: learningPlatforms.academy.title, copy: learningPlatforms.academy.topics.join(" · ") },
+      { title: ui.aiProject.title, copy: ui.aiProject.stack.join(" · ") },
+      { title: page.featuredProject.title, copy: page.featuredProject.stack.join(" · ") },
+    ];
+    case "education": return [
+      ...education.map(degree => ({ caption: degree.period, title: degree.school, copy: degree.title })),
+      { caption: ui.certifications, title: "Oracle Cloud", copy: certifications[0] },
+      { caption: ui.certifications, title: "Docker & Kubernetes", copy: certifications.slice(4, 6).join(" · ") },
+    ];
+    case "contact": return [
+      { caption: ui.location, title: ui.contactFirst + " " + ui.contactSecond, copy: page.contactSection.intro },
+      { title: fr ? "CV et profils" : "CVs and profiles", copy: "CV Cloud & DevOps (PDF)" },
+      { title: "Badis Merakchi", copy: portfolioLinks.email },
+      { title: "LinkedIn · GitHub", copy: "Consulting" },
+    ];
+  }
+}
+const mark = screenWordmark(title);
+---
+{!foilOnly && <span class="preview-window" aria-hidden="true">
+  <span class="preview-board">
+    {getSubjects().map(subject => <span class="preview-subject">
+      {subject.image && <img src={subject.image} loading="lazy" decoding="async" alt="" />}
+      {subject.caption && <small>{subject.caption}</small>}
+      <strong>{subject.title}</strong>
+      <span class="preview-copy">{subject.copy}</span>
+    </span>)}
+  </span>
+</span>}
+<span class="showcase-foil" aria-hidden="true" style={`--print-width:${mark.share * 100}%`}>
+  <svg viewBox={`0 -8 ${mark.width} 52`} fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="round" focusable="false">
+    {mark.paths.map(({x,d}) => <path d={d} transform={`translate(${x})`} />)}
+  </svg>
+</span>

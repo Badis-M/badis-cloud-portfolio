@@ -7,12 +7,12 @@ export default defineConfig({
     timeout: 5_000,
   },
   use: {
-    baseURL: "http://127.0.0.1:4321",
+    baseURL: "http://127.0.0.1:4337",
     trace: "on-first-retry",
   },
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1",
-    url: "http://127.0.0.1:4321",
+    command: "npm run preview -- --host 127.0.0.1 --port 4337 --ignore-lock",
+    url: "http://127.0.0.1:4337",
     reuseExistingServer: !process.env.CI,
   },
   projects: [

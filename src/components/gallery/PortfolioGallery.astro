@@ -1,0 +1,73 @@
+---
+import GalleryOpening from "./GalleryOpening.astro";
+import ScreenPreview from "./ScreenPreview.astro";
+import "./experience-descent.css";
+
+interface Props {
+  language: string;
+  nav: { experience: string; skills: string; projects: string; contact: string };
+  role: string;
+  introduction: string;
+  skills: string;
+  education: string;
+}
+const { language, nav, role, introduction, skills, education } = Astro.props;
+const french = language === "fr";
+const screens = [
+  { id: "profile", title: french ? "Profil" : "Profile", teaser: role },
+  { id: "experience", title: nav.experience, teaser: french ? "Missions clients et parcours professionnel" : "Client engagements and earlier experience" },
+  { id: "skills", title: nav.skills, teaser: skills },
+  { id: "projects", title: nav.projects, teaser: "Infra Academy · OpenClaw · AWS · Azure" },
+  { id: "education", title: education, teaser: french ? "Diplômes et certifications" : "Degrees and certifications" },
+  { id: "contact", title: nav.contact, teaser: french ? "CV et profils professionnels" : "CV and professional profiles" },
+] as const;
+---
+<main class="portfolio-scene" aria-label={french ? "Portfolio de Badis Merakchi" : "Badis Merakchi’s portfolio"}>
+  <header class="gallery-header strates-header">
+    <nav aria-label={french ? "Langue" : "Language"} class="language-switch">
+      <a href="/fr/" lang="fr" hreflang="fr" aria-current={french ? "page" : undefined}>FR</a>
+      <a href="/" lang="en" hreflang="en" aria-current={!french ? "page" : undefined}>EN</a>
+    </nav>
+  </header>
+  <div class="descent-sequence">
+    <GalleryOpening language={language} />
+    <section class="descent" aria-label={french ? "Écrans du portfolio" : "Portfolio screens"}>
+      <div class="descent-view" aria-hidden="true"><canvas class="spine-canvas"></canvas></div>
+      <div class="descent-entry"><div class="descent-entry-content"><div class="trefoil-optical-source">
+        <div class="descent-copy">
+          <p class="descent-kicker">Badis Merakchi</p>
+          <p class="gallery-role">{role}</p>
+          <p class="descent-deck">{introduction}</p>
+          <a class="descent-link" href="#station-profile">{french ? "Explorer mon portfolio" : "Explore my portfolio"} ↓</a>
+        </div>
+      </div></div></div>
+      <div class="screen-gallery" id="spine-sections">
+        {screens.map(({id, title, teaser}) => (
+          <article id={`station-${id}`} tabindex="-1" class="screen-stop">
+            <div class="panel-viewport"><h2 class="section-panel">
+              <a href={`#${id}`} aria-haspopup="dialog" aria-labelledby={`screen-${id}`} aria-describedby={`preview-${id}`}>
+                <ScreenPreview screen={id} title={title} language={french ? "fr" : "en"} />
+                <span id={`screen-${id}`} class="panel-title">{title}</span>
+                <span id={`preview-${id}`} class="panel-teaser">{teaser}</span>
+                <span class="panel-action" aria-hidden="true">{id === "projects" ? (french ? "Entrer" : "Enter") : (french ? "Ouvrir" : "Open")} ↗</span>
+              </a>
+            </h2></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  import { mountGalleryReader } from "./gallery-reader";
+  import { mountSpine } from "./gallery-motion";
+  import { mountOpening } from "./opening-motion";
+  const scene = document.querySelector<HTMLElement>(".portfolio-scene");
+  if (scene) {
+    mountGalleryReader(scene);
+    const opening = scene.querySelector<HTMLElement>(".trefoil-opening");
+    if (opening) mountOpening(opening);
+    const canvas = scene.querySelector<HTMLCanvasElement>(".spine-canvas");
+    if (canvas) mountSpine(canvas);
+  }
+</script>

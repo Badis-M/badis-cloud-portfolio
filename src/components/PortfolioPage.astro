@@ -1,18 +1,16 @@
 ---
+import emblemFront from "./gallery/bm-glass-front.webp";
 import "../styles/portfolio.css";
-import { portfolioContent, portfolioLinks, learningPlatforms } from "../data/portfolioContent";
-import { portfolioPresentation, education, certifications, earlierExperiences } from "../data/portfolioPresentation";
+import PortfolioGallery from "./gallery/PortfolioGallery.astro";
+import "../styles/gallery-room.css";
+import PortfolioScreens from "./gallery/PortfolioScreens.astro";
+import { portfolioContent, portfolioLinks } from "../data/portfolioContent";
+import { portfolioPresentation } from "../data/portfolioPresentation";
 
 type PortfolioContent = (typeof portfolioContent)[keyof typeof portfolioContent];
 
 const page = (Astro.props.content ?? portfolioContent.en) as PortfolioContent;
-const [featuredClientEngagement, ...otherClientEngagements] = page.clientEngagements;
 const ui = portfolioPresentation[page.lang as "fr" | "en"];
-const learningUi = learningPlatforms[page.lang as "fr" | "en"];
-const [availabilityLabel, availabilityContext] = ui.status.split(" — ");
-
-const openClawDemoImage = "/images/projects/openclaw-web-ui-demo.png";
-
 const siteUrl = Astro.site ?? new URL("https://portfolio.badismerakchi.com");
 const canonicalPath = page.lang === "fr" ? "/fr/" : "/";
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
@@ -38,15 +36,6 @@ const structuredData = {
   mainEntityOfPage: canonicalUrl,
 };
 
-const heroUi = page.lang === "fr"
-  ? {
-      projectsButton: "Voir mes projets",
-      profileLinksLabel: "Profils professionnels",
-    }
-  : {
-      projectsButton: "View my projects",
-      profileLinksLabel: "Professional profiles",
-    };
 ---
 
 <html lang={page.lang}>
@@ -57,6 +46,7 @@ const heroUi = page.lang === "fr"
     <meta name="description" content={page.description} />
     <meta name="author" content="Badis Merakchi" />
     <meta name="robots" content="index, follow" />
+    <link rel="preload" as="image" href={emblemFront.src} fetchpriority="high" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={englishUrl} />
     <link rel="alternate" hreflang="fr" href={frenchUrl} />
@@ -88,221 +78,8 @@ const heroUi = page.lang === "fr"
 
   <body>
     <a class="skip-link" href="#main-content">{page.lang === "fr" ? "Aller au contenu principal" : "Skip to main content"}</a>
-    <header class="site-header">
-      <div class="header container">
-        <a class="logo" href={page.lang === "fr" ? "/fr/" : "/"} aria-label={page.lang === "fr" ? "Badis Merakchi — Accueil" : "Badis Merakchi — Home"}>Badis M</a>
-        <nav class="main-nav" aria-label={page.lang === "fr" ? "Navigation principale" : "Main navigation"}>
-          <a href="#experience">{page.nav.experience}</a>
-          <a href="#skills">{page.nav.skills}</a>
-          <a href="#projects">{page.nav.projects}</a>
-          <a href="#contact">{page.nav.contact}</a>
-        </nav>
-        <div class="header-actions">
-          <div class="language-switch" aria-label={page.languageLabel}>
-            <a href="/fr/" aria-current={page.lang === "fr" ? "page" : undefined}>FR</a>
-            <a href="/" aria-current={page.lang === "en" ? "page" : undefined}>EN</a>
-          </div>
-          <a class="header-cv" href={portfolioLinks.cv}>CV ↗</a>
-        </div>
-      </div>
-    </header>
-
-    <main id="main-content" class="container">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span><span class="availability-label">{availabilityLabel}</span> — {availabilityContext}</span></p>
-          <p class="hero-name">Badis Merakchi</p>
-          <h1 id="hero-title">{ui.role.replace(/ Consultant$/, "")} <em class="accent-text">Consultant</em></h1>
-          <p class="hero-value">{ui.value}</p>
-          <div class="hero-copy">
-            <p class="hero-intro">{page.hero.lead}</p>
-            <div class="hero-teaching">
-              <p class="hero-intro">{page.hero.teachingLead}</p>
-              <p class="hero-intro">{page.hero.platformsLead}</p>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="button primary" href={portfolioLinks.cv}>{page.hero.cvButton}</a>
-            <a class="button secondary" href="#projects">{heroUi.projectsButton}</a>
-            <a class="button learning-shortcut" href="#learning-platforms">{learningUi.heroLink}<span aria-hidden="true"> →</span></a>
-          </div>
-          <div class="profile-links" aria-label={heroUi.profileLinksLabel}>
-            <a href={portfolioLinks.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href={portfolioLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={portfolioLinks.consulting} target="_blank" rel="noreferrer">Consulting ↗</a>
-          </div>
-          <div class="hero-facts">
-            <div><span class="eyebrow">{ui.locationLabel}</span><p>{ui.location}</p></div>
-            <div><span class="eyebrow">{ui.focusLabel}</span><p>{ui.focus}</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section">
-        <div class="section-heading"><span class="section-number">01 —</span><h2>{ui.experience}</h2><span class="section-rule" aria-hidden="true"></span></div>
-        <div class="experience-heading">
-          <div><h3>Senior Cloud Consultant</h3><p>Oracle, {page.lang === "fr" ? "Genève" : "Geneva"}</p></div>
-          <span class="date-badge">{page.experienceSection.oraclePeriod}</span>
-        </div>
-        <p class="section-intro">{ui.experienceSummary}</p>
-        <article class="featured-client-engagement">
-          <div class="client-topline"><h4>{featuredClientEngagement.client}</h4><span class="mission-badge">{page.experienceSection.featuredEngagementLabel}</span></div>
-          <h5>{featuredClientEngagement.title}</h5>
-          <p>{featuredClientEngagement.outcome}</p>
-          <details class="featured-client-details technical-details">
-            <summary><span class="details-indicator" aria-hidden="true"></span><span>{ui.details}</span></summary>
-            <ul class="tags" aria-label={ui.technologies}>{["AWS", "OCI", "Terraform", "Ansible", "GitHub Actions", "EKS"].map((tool) => <li>{tool}</li>)}</ul>
-            <ul class="featured-client-highlights">{featuredClientEngagement.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
-          </details>
-        </article>
-        <fieldset class="client-view-picker">
-          <legend>{ui.clientView.label}</legend>
-          <div class="client-view-options">
-            <label><input type="radio" name="client-view" value="outcomes" checked /><span>{ui.clientView.outcomes}</span></label>
-            <label><input type="radio" name="client-view" value="technical" /><span>{ui.clientView.technical}</span></label>
-          </div>
-        </fieldset>
-        <div class="client-engagement-grid">
-          {otherClientEngagements.map((engagement) => (
-            <article class="client-engagement-card">
-              <h4>{engagement.client}</h4><h5>{engagement.title}</h5>
-              <ul class="mission-technical">{engagement.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
-              <p class="mission-outcome">{engagement.outcome}</p>
-            </article>
-          ))}
-          <article class="client-engagement-card cross-client-delivery">
-            <h4>{page.experienceSection.crossClientTitle}</h4>
-            <ul>{page.crossClientDelivery.map((item) => <li>{item}</li>)}</ul>
-          </article>
-        </div>
-        <div class="earlier-experience">
-          <p class="eyebrow">{ui.earlier}</p>
-          {earlierExperiences.map((item) => (
-            <article class="earlier-row">
-              <span class="earlier-date">{item.dates}</span><h3>{item[page.lang as "fr" | "en"]}</h3><span>{item.company}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="skills" class="section">
-        <div class="section-heading"><span class="section-number">02 —</span><h2>{ui.expertise}</h2><span class="section-rule" aria-hidden="true"></span></div>
-        <div class="skills-grid">
-          {ui.skills.map((skill, index) => (
-            <article class="skill-card">
-              <span class="skill-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{skill.title}</h3><p>{skill.description}</p>
-              <ul class="compact-tags" aria-label={ui.technologies}>{skill.tools.map((tool) => <li>{tool}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <div class="section-heading"><span class="section-number">03 —</span><h2>{ui.projects}</h2><span class="section-rule" aria-hidden="true"></span></div>
-        <div id="learning-platforms" class="learning-platforms" aria-labelledby="learning-platforms-title">
-          <article class="learning-card">
-            <img src={learningPlatforms.academy.image} alt={learningUi.academyAlt} width="1280" height="720" loading="lazy" decoding="async" />
-            <div class="learning-card-body">
-              <div class="learning-card-title"><h3 id="learning-platforms-title">{learningPlatforms.academy.title}</h3><span class="learning-beta">{learningUi.beta}</span></div>
-              <p>{learningUi.academyDescription}</p>
-              <ul class="compact-tags" aria-label={ui.technologies}>{learningPlatforms.academy.topics.map((topic) => <li>{topic}</li>)}</ul>
-              <div class="learning-card-actions">
-                <a class="button primary" href={learningPlatforms.academy.url} target="_blank" rel="noopener noreferrer" aria-label={`${learningUi.explore} — ${learningPlatforms.academy.title}`}>{learningUi.explore}<span aria-hidden="true"> ↗</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <article id="openclaw" class="agent-project" aria-labelledby="openclaw-title">
-          <div class="agent-project-body">
-            <p class="eyebrow">{ui.aiProject.category}</p>
-            <h3 id="openclaw-title">{ui.aiProject.title}</h3>
-            <p>{ui.aiProject.description}</p>
-            <p>{ui.aiProject.example}</p>
-            <ul class="compact-tags" aria-label={ui.technologies}>{ui.aiProject.stack.map((tool) => <li>{tool}</li>)}</ul>
-          </div>
-          <figure class="agent-workflow">
-            <a href={openClawDemoImage} data-openclaw-preview aria-label={ui.aiProject.zoomLabel}>
-              <img src={openClawDemoImage} alt={ui.aiProject.demoAlt} width="1180" height="505" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>
-              <strong>{ui.aiProject.workflowLabel}</strong>
-              <span>{ui.aiProject.demoCaption}</span>
-            </figcaption>
-          </figure>
-        </article>
-        <h3 class="eyebrow infrastructure-projects-title">{learningUi.engineeringTitle}</h3>
-        <div class="featured-project-grid">
-          {[page.featuredProject, page.spotlightProject].map((project) => (
-            <article class="featured-project-card">
-              <h3>{project.title}</h3>
-              <dl>
-                <div><dt class="eyebrow">{ui.goal}</dt><dd>{project.description}</dd></div>
-                <div><dt class="eyebrow">{ui.demonstrates}</dt><dd>{project.proof}</dd></div>
-                <div><dt class="eyebrow">{ui.technologies}</dt><dd><ul class="tags">{project.stack.map((tool) => <li>{tool}</li>)}</ul></dd></div>
-              </dl>
-              <details class="project-details technical-details" open>
-                <summary><span class="details-indicator" aria-hidden="true"></span><span>{ui.details}</span></summary>
-                <ul>{project.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
-              </details>
-              <a class="project-link" href={project.link} target="_blank" rel="noopener noreferrer">{page.projectsSection.featuredRepositoryLabel}</a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="education" class="section">
-        <div class="section-heading"><span class="section-number">04 —</span><h2>{ui.education}</h2><span class="section-rule" aria-hidden="true"></span></div>
-        <div class="education-grid">
-          {education.map((item) => <article class="education-card"><h3>{item.title}</h3><p>{item.school} · {item.period}</p></article>)}
-        </div>
-        <p class="eyebrow other-projects-title">{ui.certifications}</p>
-        <ul class="certification-grid">{certifications.map((item) => <li>{item}</li>)}</ul>
-      </section>
-
-      <section id="contact" class="section">
-        <div class="contact-panel">
-          <p class="eyebrow"><span class="section-number">05</span> — Contact</p>
-          <h2>{ui.contactFirst}<br /><span class="accent-text">{ui.contactSecond}</span></h2>
-          <a class="button primary email-button" href={`mailto:${portfolioLinks.email}`}>{portfolioLinks.email}</a>
-          <div class="profile-links">
-            <a href={portfolioLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={portfolioLinks.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href={portfolioLinks.cv}>CV (PDF) ↗</a>
-            <a href={portfolioLinks.consulting} target="_blank" rel="noreferrer">Consulting ↗</a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer"><div class="container"><span>© 2026 Badis Merakchi</span><span>{ui.location}</span></div></footer>
-    <dialog id="openclaw-preview" class="image-preview" aria-labelledby="openclaw-preview-title">
-      <div class="image-preview-card">
-        <header class="image-preview-header">
-          <h2 id="openclaw-preview-title">{ui.aiProject.demoCaption}</h2>
-          <form method="dialog"><button type="submit" autofocus>{ui.close}</button></form>
-        </header>
-        <div class="image-preview-scroll" role="region" aria-label={ui.aiProject.zoomLabel} tabindex="0">
-          <img src={openClawDemoImage} alt={ui.aiProject.demoAlt} width="1180" height="505" loading="lazy" decoding="async" />
-        </div>
-      </div>
-    </dialog>
-    <script>
-      const trigger = document.querySelector<HTMLAnchorElement>("[data-openclaw-preview]");
-      const dialog = document.querySelector<HTMLDialogElement>("#openclaw-preview");
-
-      if (trigger && dialog && typeof dialog.showModal === "function") {
-        trigger.setAttribute("aria-haspopup", "dialog");
-        trigger.addEventListener("click", (event) => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          dialog.showModal();
-        });
-        dialog.addEventListener("click", (event) => {
-          if (event.target === dialog) dialog.close();
-        });
-        dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
-      }
-    </script>
+    <PortfolioGallery language={page.lang} nav={page.nav} role={ui.role} introduction={ui.introduction} skills={ui.expertise} education={ui.education} />
+    <PortfolioScreens language={page.lang} />
     <!-- Cloudflare Web Analytics -->
     <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ff718cf9ce144ac99ec23aea5aaf09d8"}'></script>
     <!-- End Cloudflare Web Analytics -->

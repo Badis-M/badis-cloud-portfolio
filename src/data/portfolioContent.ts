@@ -1,5 +1,5 @@
 export const portfolioLinks = {
-  cv: "/Badis_Freelance.pdf",
+  cv: "/Badis_Cloud_AI.pdf",
   github: "https://github.com/Badis-M",
   linkedin: "https://www.linkedin.com/in/merakchi",
   consulting: "https://consulting.badismerakchi.com/",
@@ -50,16 +50,20 @@ export const learningPlatforms = {
   },
   fr: {
     heroLink: "Découvrir Infra Academy",
+    projectsTitle: "Projets en pratique",
+    projectsLead: "Une académie pour apprendre, un serveur pour expérimenter et deux dépôts pour suivre un déploiement de bout en bout.",
     beta: "Bêta",
-    academyDescription: "Explorer l’infrastructure, le Cloud, DevOps et SRE à travers des explications et des exercices pratiques à exécuter sur sa propre machine.",
+    academyDescription: "J’y rassemble des explications visuelles sur le cloud, DevOps et SRE. Chaque lecteur peut suivre les cours et reproduire les exercices sur sa propre machine.",
     academyAlt: "Accueil d’Infra Academy avec les accès aux cours, labs et incidents.",
     explore: "Explorer la plateforme",
     engineeringTitle: "Projets d’infrastructure",
   },
   en: {
     heroLink: "Explore Infra Academy",
+    projectsTitle: "Projects in practice",
+    projectsLead: "An academy for learning, a server for experiments and two repositories that trace a deployment from start to finish.",
     beta: "Beta",
-    academyDescription: "Explore infrastructure, Cloud, DevOps and SRE through explanations and practical exercises to run on your own machine.",
+    academyDescription: "I bring visual lessons on cloud infrastructure, DevOps and SRE together here. Readers can follow the courses and run the exercises on their own machines.",
     academyAlt: "Infra Academy homepage with links to courses, labs and incidents.",
     explore: "Explore the platform",
     engineeringTitle: "Infrastructure projects",
@@ -86,11 +90,11 @@ export const portfolioContent = {
       status: "Geneva - French Switzerland · Cloud / DevOps / Infrastructure",
       title: "Cloud & DevOps Engineer building secure, automated cloud platforms.",
       lead:
-        "IT professional with more than eight years of experience, including senior cloud consulting at Oracle Geneva for Swiss clients. Focused on Infrastructure as Code, automation, CI/CD, security, and operations across OCI, AWS, and Azure.",
+        "I have more than eight years in IT. At Oracle in Geneva I worked on AWS, Azure and OCI for Swiss clients, from infrastructure as code to securing live environments.",
       teachingLead:
-        "I enjoy sharing knowledge, leading workshops and helping others grow, both within the teams I work with and through my personal projects.",
+        "Whether teaching engineering students or leading workshops with technical teams, I like to explain systems by getting them to work.",
       platformsLead:
-        "I develop Infra Academy to make infrastructure more accessible through visual explanations and practical exercises.",
+        "I develop Infra Academy to make those exercises accessible. On my own server I also explore AI agent platforms with OpenClaw and local language models.",
       cvButton: "Download CV",
       availability: "Currently Available",
       metrics: [
@@ -115,9 +119,9 @@ export const portfolioContent = {
         "Cloud consulting and infrastructure delivery across Swiss banking, financial, industrial, and data-oriented environments. Professional work covered OCI, AWS, and Azure, including landing zones, Terraform, Ansible, CI/CD, Kubernetes, EKS, AKS, cloud security, FinOps, and operational readiness.",
       featuredEngagementLabel: "Primary engagement",
       engagementsTitle: "Other selected client engagements",
-      crossClientTitle: "Cross-client delivery",
+      crossClientTitle: "Work across engagements",
       proofSummaryLabel: "Oracle experience summary",
-      proofItems: ["6 client environments", "OCI · AWS · Azure", "Banking · Industry · Data"],
+      proofItems: ["Selected client engagements", "OCI · AWS · Azure", "Banking · Industry · Data"],
     },
 
     projectsSection: {
@@ -135,7 +139,7 @@ export const portfolioContent = {
       eyebrow: "Contact",
       title: "Let’s discuss Cloud, DevOps, and infrastructure delivery.",
       intro:
-        "Available for Cloud & DevOps engineering roles, consulting opportunities, and infrastructure automation projects around Geneva and Switzerland.",
+        "I’m looking for a permanent role between Geneva and Lausanne. Tell me about the team, the platform and what you’re working on. My freelance CV is also available for consulting enquiries.",
       emailLabel: "Email",
       locationLabel: "Location",
       locationValue: "Geneva area",
@@ -168,7 +172,7 @@ export const portfolioContent = {
       {
         client: "Avaloq",
         title: "Multi-cloud platforms and landing zones",
-        outcome: "I helped standardise AWS and OCI infrastructure across three environments: development, staging and production. Reusable provisioning and approval gates gave teams a consistent way to roll out changes. I also administered Kubernetes clusters.",
+        outcome: "At Avaloq I helped roll out the same AWS and OCI foundations across three environments. Teams could reuse the modules and review each production change. I also worked on the Kubernetes clusters.",
         highlights: [
           "AWS and OCI landing zones across development, staging, and production environments",
           "Terraform provisioning and reusable infrastructure patterns",
@@ -181,7 +185,7 @@ export const portfolioContent = {
       {
         client: "Rothschild",
         title: "Secure SFTP infrastructure on OCI",
-        outcome: "I helped set up a dedicated SFTP service on OCI for sensitive data transfers, with controlled network access, SSH key authentication and audit mechanisms.",
+        outcome: "For sensitive data transfers I helped set up a dedicated SFTP service on OCI. SSH keys, scoped network rules and an audit trail controlled access.",
         highlights: [
           "OCI compute, VCN, subnets, and public/private addressing",
           "Secure transfers with SSH keys, IAM, SSO, and audit mechanisms",
@@ -192,7 +196,7 @@ export const portfolioContent = {
       {
         client: "Swissquote",
         title: "Exadata Cloud@Customer migration support",
-        outcome: "I worked directly with Swissquote’s technical teams to support database migration and tuning in a critical banking environment.",
+        outcome: "I worked directly with Swissquote’s engineers on their banking database migration to Exadata Cloud@Customer and helped tune performance.",
         highlights: [
           "Database migration support and tuning",
           "Delivery in a critical banking environment",
@@ -202,7 +206,7 @@ export const portfolioContent = {
       {
         client: "Corner Bank",
         title: "Exadata Cloud@Customer migration support",
-        outcome: "I supported the database migration to Exadata Cloud@Customer with migration scripts and database tuning.",
+        outcome: "At Corner Bank I worked on the migration scripts for Exadata Cloud@Customer and helped tune the databases in a critical banking environment.",
         highlights: [
           "Database migration support towards Exadata Cloud@Customer",
           "Scripts supporting the migration",
@@ -213,7 +217,7 @@ export const portfolioContent = {
       {
         client: "LEMO",
         title: "OCI Landing Zone",
-        outcome: "I helped build a reproducible OCI foundation for the migration. The automated setup covered network and access rules so they could be reapplied consistently.",
+        outcome: "To prepare LEMO’s migration I helped build an OCI landing zone. Terraform made the network, access controls and governance rules reproducible.",
         highlights: [
           "Automated infrastructure provisioning with Terraform",
           "Networking, IAM, and cloud governance",
@@ -224,7 +228,7 @@ export const portfolioContent = {
       {
         client: "IEC",
         title: "Data and analytics platform",
-        outcome: "I helped connect data transfer and transformation to analytics, so prepared datasets could be queried in the warehouse and explored through Oracle Analytics.",
+        outcome: "At IEC I helped connect data transfer and transformation to the warehouse. Teams could query the prepared data in ADW and explore it in Oracle Analytics Cloud.",
         highlights: [
           "ETL/ELT workflows for a data and analytics platform",
           "Oracle Autonomous Data Warehouse (ADW)",
@@ -263,7 +267,7 @@ export const portfolioContent = {
     featuredProject: {
       title: "AWS EKS Platform Golden Path",
       description:
-        "End-to-end Platform Engineering project for provisioning, deploying, observing, validating, and destroying an ephemeral AWS EKS platform.",
+        "I built an ephemeral AWS platform to run a FastAPI service on EKS. The same workflow provisions the infrastructure, deploys the service, checks its health and tears the resources down.",
       metrics: [
         ["Platform", "AWS EKS"],
         ["Delivery", "Terraform + Helm"],
@@ -271,7 +275,7 @@ export const portfolioContent = {
         ["Lifecycle", "Deploy · Observe · Destroy"],
       ],
       proof:
-        "Demonstrates Terraform, EKS, Helm, Grafana, CI/CD, observability, IAM/OIDC, and FinOps-aware infrastructure lifecycle.",
+        "Terraform and Helm define the platform. CI/CD checks, application metrics and IAM/OIDC permissions make the deployment verifiable and its lifetime and cost explicit.",
       highlights: [
         "Terraform-managed AWS infrastructure with S3 remote backend",
         "Amazon EKS, ECR, IAM/OIDC and namespace-scoped RBAC",
@@ -287,7 +291,7 @@ export const portfolioContent = {
     spotlightProject: {
       title: "Azure Legacy App Migration",
       description:
-        "Progressive Azure migration modernizing a legacy-style FastAPI application into a cloud-native AKS platform with PostgreSQL, Docker, Kustomize, Terraform, ACR, GitHub Actions OIDC, and Prometheus/Grafana observability.",
+        "I moved a FastAPI application backed by PostgreSQL from Docker Compose to AKS, using a local Kubernetes cluster as an intermediate step before deploying on Azure.",
         metrics: [
           ["Platform", "Azure AKS + ACR"],
           ["Delivery", "Terraform + GitHub Actions"],
@@ -295,7 +299,7 @@ export const portfolioContent = {
           ["Observability", "Prometheus + Grafana"],
         ],
       proof:
-        "Shows a realistic migration path from local application and database to Kubernetes, Azure infrastructure, CI/CD, and observability.",
+        "The repository traces the images, permissions and metrics at each step, from local Kustomize overlays to ACR, OIDC and Prometheus on Azure.",
       highlights: [
         "Containerized a legacy-style FastAPI application and introduced PostgreSQL with Docker Compose",
         "Deployed the stack locally on Kubernetes with kind, Kustomize overlays, and PostgreSQL StatefulSet/PVC",
@@ -329,11 +333,11 @@ export const portfolioContent = {
       status: "Disponible en Suisse romande · Cloud / DevOps / Infrastructure",
       title: "Cloud & DevOps Engineer spécialisé dans les plateformes cloud sécurisées et automatisées.",
       lead:
-        "Professionnel IT avec plus de huit ans d'expérience, dont une expérience de Senior Cloud Consultant chez Oracle à Genève pour des clients suisses. Spécialisé en Infrastructure as Code, automatisation, CI/CD, sécurité et opérations sur OCI, AWS et Azure.",
+        "J’ai plus de huit ans d’expérience dans l’IT. Chez Oracle à Genève, j’ai travaillé sur AWS, Azure et OCI pour des clients suisses, de l’infrastructure as code à la sécurité des environnements en production.",
       teachingLead:
-        "J’aime partager mes connaissances, animer des workshops et transmettre, aussi bien au sein des équipes avec lesquelles je travaille que dans mes projets personnels.",
+        "En école d’ingénieurs comme en atelier avec des équipes techniques, j’aime expliquer un système en le faisant fonctionner.",
       platformsLead:
-        "Je développe Infra Academy pour rendre l’infrastructure plus accessible grâce à des explications visuelles et des exercices pratiques.",
+        "Je développe Infra Academy pour rendre ces exercices accessibles. Sur mon propre serveur, j’explore aussi les plateformes d’agents IA avec OpenClaw et les modèles de langage locaux.",
       cvButton: "Télécharger le CV",
       availability: "Disponible actuellement",
       metrics: [
@@ -358,9 +362,9 @@ export const portfolioContent = {
         "Cloud consulting et delivery d'infrastructures dans des environnements suisses bancaires, financiers, industriels et orientés data. L'expérience professionnelle couvre OCI, AWS et Azure, notamment les landing zones, Terraform, Ansible, la CI/CD, Kubernetes, EKS, AKS, la sécurité cloud, le FinOps et la préparation opérationnelle.",
       featuredEngagementLabel: "Mission principale",
       engagementsTitle: "Autres missions clients sélectionnées",
-      crossClientTitle: "Delivery transverse",
+      crossClientTitle: "Interventions communes aux missions",
       proofSummaryLabel: "Synthèse de l'expérience Oracle",
-      proofItems: ["6 environnements clients", "OCI · AWS · Azure", "Banque · Industrie · Data"],
+      proofItems: ["Sélection de missions clients", "OCI · AWS · Azure", "Banque · Industrie · Data"],
     },
 
     projectsSection: {
@@ -378,7 +382,7 @@ export const portfolioContent = {
       eyebrow: "Contact",
       title: "Discutons Cloud, DevOps et delivery d'infrastructure.",
       intro:
-        "Disponible pour des rôles Cloud & DevOps engineering, des opportunités de consulting et des projets d'automatisation d'infrastructure autour de Genève et en Suisse.",
+        "Je cherche un CDI entre Genève et Lausanne. Pour un poste, écrivez-moi en précisant l’équipe, la plateforme et les sujets sur lesquels vous souhaitez avancer. Pour une mission, vous trouverez aussi mon CV freelance.",
       emailLabel: "Email",
       locationLabel: "Localisation",
       locationValue: "Région de Genève",
@@ -410,23 +414,23 @@ export const portfolioContent = {
     clientEngagements: [
       {
         client: "Avaloq",
-        title: "Plateformes multi-cloud et landing zones",
-        outcome: "J’ai contribué à standardiser l’infrastructure AWS et OCI sur trois environnements : développement, staging et production. Les modèles réutilisables et les étapes de validation ont donné aux équipes un cadre commun pour déployer les changements. J’ai également administré des clusters Kubernetes.",
+        title: "Fondations AWS et OCI pour trois environnements",
+        outcome: "Chez Avaloq, j’ai contribué à déployer les mêmes fondations AWS et OCI dans trois environnements. Les équipes pouvaient réutiliser les modules et faire approuver chaque passage en production. J’intervenais aussi sur les clusters Kubernetes.",
         highlights: [
-          "Landing zones AWS et OCI pour les environnements de développement, staging et production",
-          "Provisioning Terraform et patterns d'infrastructure réutilisables",
-          "Configuration post-provisioning avec Ansible",
+          "Landing zones AWS et OCI pour le développement, la préproduction et la production",
+          "Modules Terraform réutilisables pour provisionner les ressources",
+          "Configuration des serveurs avec Ansible après leur création",
           "Pipelines GitHub Actions avec approbations contrôlées",
           "Administration de clusters Kubernetes et interventions sur Amazon EKS",
-          "IAM, networking, gouvernance et OCI Cloud Guard",
+          "Gestion des accès IAM, du réseau et de la gouvernance avec OCI Cloud Guard",
         ],
       },
       {
         client: "Rothschild",
         title: "Infrastructure SFTP sécurisée sur OCI",
-        outcome: "J’ai contribué à mettre en place un service SFTP dédié sur OCI pour transférer des données sensibles, avec un accès réseau contrôlé, une authentification par clé SSH et des mécanismes d’audit.",
+        outcome: "Pour les échanges de données sensibles, j’ai participé à la mise en place d’un service SFTP sur OCI. Les accès reposaient sur des clés SSH, des règles réseau ciblées et des traces d’audit.",
         highlights: [
-          "OCI Compute, VCN, subnets et adressage public/privé",
+          "Instances OCI Compute, réseaux VCN, sous-réseaux et adresses publiques et privées",
           "Transferts sécurisés avec clés SSH, IAM, SSO et mécanismes d'audit",
           "Configuration du réseau et des ports pour les accès SFTP sécurisés",
           "Transfert de données sensibles dans un environnement financier",
@@ -434,42 +438,42 @@ export const portfolioContent = {
       },
       {
         client: "Swissquote",
-        title: "Support de migration Exadata Cloud@Customer",
-        outcome: "J’ai travaillé directement avec les équipes techniques de Swissquote pour accompagner la migration et le réglage des performances de bases de données dans un environnement bancaire critique.",
+        title: "Migration de bases vers Exadata Cloud@Customer",
+        outcome: "Avec l’équipe technique de Swissquote, j’ai accompagné la migration des bases bancaires sur Exadata Cloud@Customer et travaillé sur le réglage de leurs performances.",
         highlights: [
-          "Support migration de bases de données et tuning",
-          "Delivery dans un environnement bancaire critique",
-          "Collaboration directe avec les équipes techniques Swissquote",
+          "Accompagnement de la migration et optimisation des performances des bases",
+          "Intervention dans un environnement bancaire critique",
+          "Collaboration directe avec les équipes techniques de Swissquote",
         ],
       },
       {
         client: "Corner Bank",
-        title: "Support de migration Exadata Cloud@Customer",
-        outcome: "J’ai accompagné la migration des bases de données vers Exadata Cloud@Customer avec des scripts de migration et du réglage des performances.",
+        title: "Migration de bases vers Exadata Cloud@Customer",
+        outcome: "Pour Corner Bank, j’ai travaillé sur les scripts de migration vers Exadata Cloud@Customer et sur le réglage des bases dans un environnement bancaire critique.",
         highlights: [
-          "Support de migration de bases vers Exadata Cloud@Customer",
-          "Scripts associés à la migration",
-          "Support de tuning des bases de données",
-          "Delivery dans un environnement bancaire critique",
+          "Accompagnement de la migration des bases vers Exadata Cloud@Customer",
+          "Scripts utilisés lors de la migration",
+          "Appui au réglage des performances des bases",
+          "Intervention dans un environnement bancaire critique",
         ],
       },
       {
         client: "LEMO",
         title: "OCI Landing Zone",
-        outcome: "J’ai contribué à créer un socle OCI reproductible pour la migration. L’automatisation couvrait les règles réseau et les accès pour pouvoir les réappliquer de façon cohérente.",
+        outcome: "Pour préparer la migration de LEMO, j’ai contribué à construire une landing zone OCI. Terraform permettait de reproduire la configuration réseau, les accès et les règles de gouvernance.",
         highlights: [
-          "Provisioning automatisé de l'infrastructure avec Terraform",
-          "Networking, IAM et gouvernance cloud",
+          "Création automatisée des ressources avec Terraform",
+          "Configuration du réseau, des accès IAM et des règles de gouvernance",
           "Fondation cloud OCI reproductible",
           "Mise en place de la landing zone dans un contexte de migration OCI",
         ],
       },
       {
         client: "IEC",
-        title: "Plateforme Data et Analytics",
-        outcome: "J’ai contribué à relier le transfert et la transformation des données à leur exploitation. Les données préparées pouvaient être interrogées dans l’entrepôt puis explorées dans Oracle Analytics.",
+        title: "Des flux de données à l’analyse",
+        outcome: "Chez IEC, j’ai contribué à la chaîne qui transfère et transforme les données. Les équipes pouvaient ensuite interroger l’entrepôt ADW et explorer les résultats dans Oracle Analytics Cloud.",
         highlights: [
-          "Workflows ETL/ELT pour une plateforme Data et Analytics",
+          "Flux ETL/ELT pour préparer les données destinées à l’analyse",
           "Oracle Autonomous Data Warehouse (ADW)",
           "Oracle Analytics Cloud (OAC) pour l'exploitation analytique",
           "Transfert, transformation et exploitation analytique des données",
@@ -478,12 +482,12 @@ export const portfolioContent = {
     ],
 
     crossClientDelivery: [
-      "Monitoring Linux, troubleshooting et security patching trimestriel",
-      "Audits techniques, quality assurance et préparation à la production",
-      "Gouvernance cloud, IAM, contrôle d'accès et reporting sécurité",
-      "Revues de consommation FinOps, right-sizing et optimisation des coûts",
-      "Workshops techniques, discussions d'architecture et coordination des parties prenantes",
-      "Documentation d'architecture, runbooks, handover et accompagnement go-live",
+      "Supervision des systèmes Linux, diagnostic des incidents et correctifs de sécurité trimestriels",
+      "Audits techniques, contrôles qualité et préparation à la production",
+      "Gouvernance cloud, contrôle des accès IAM et rapports de sécurité",
+      "Revues FinOps de la consommation et ajustement des ressources pour maîtriser les coûts",
+      "Ateliers techniques, décisions d’architecture et coordination des équipes",
+      "Documentation d’architecture, procédures d’exploitation, passation et accompagnement des mises en production",
     ],
 
     additionalExperiences: [
@@ -506,7 +510,7 @@ export const portfolioContent = {
     featuredProject: {
       title: "AWS EKS Platform Golden Path",
       description:
-        "Projet Platform Engineering end-to-end pour provisionner, déployer, observer, valider et détruire une plateforme AWS EKS éphémère.",
+        "J’ai construit une plateforme AWS éphémère pour déployer un service FastAPI sur EKS. Le même parcours couvre la création de l’infrastructure, le déploiement, l’observation et la destruction des ressources.",
       metrics: [
         ["Platform", "AWS EKS"],
         ["Delivery", "Terraform + Helm"],
@@ -514,14 +518,14 @@ export const portfolioContent = {
         ["Lifecycle", "Deploy · Observe · Destroy"],
       ],
       proof:
-        "Démontre Terraform, EKS, Helm, Grafana, CI/CD, observability, IAM/OIDC et un lifecycle d'infrastructure orienté FinOps.",
+        "Terraform et Helm décrivent la plateforme. Les validations CI/CD, les métriques et les droits IAM/OIDC permettent de vérifier le déploiement et de maîtriser son cycle de vie et ses coûts.",
       highlights: [
-        "Infrastructure AWS gérée avec Terraform et S3 remote backend",
-        "Amazon EKS, ECR, IAM/OIDC et RBAC limité au namespace",
-        "Service FastAPI packagé avec Docker et déployé avec Helm",
-        "GitHub Actions CI/CD avec déploiements manuels contrôlés",
-        "Observability Prometheus et Grafana avec validation ServiceMonitor",
-        "Lifecycle d'infrastructure éphémère maîtrisé côté coûts",
+        "Infrastructure AWS gérée par Terraform, avec état distant dans S3",
+        "Amazon EKS, ECR, accès IAM/OIDC et permissions RBAC limitées au namespace",
+        "Service FastAPI conteneurisé avec Docker et déployé avec Helm",
+        "Pipeline GitHub Actions avec déclenchement manuel des déploiements",
+        "Supervision avec Prometheus et Grafana, et vérification de la collecte via ServiceMonitor",
+        "Destruction des ressources éphémères après validation pour limiter les coûts",
       ],
       stack: sharedStacks.featured,
       link: sharedProjectLinks.featured,
@@ -530,20 +534,22 @@ export const portfolioContent = {
     spotlightProject: {
       title: "Azure Legacy App Migration",
       description:
-        "Migration d'application vers Azure modernisant progressivement une application FastAPI legacy vers une plateforme cloud-native sur AKS avec PostgreSQL, Docker, Kustomize, Terraform, ACR, GitHub Actions OIDC et observability Prometheus/Grafana.",
-        metrics: [
+        "J’ai fait évoluer une application FastAPI avec PostgreSQL depuis Docker Compose jusqu’à AKS. Le cluster local sert d’étape intermédiaire avant le déploiement sur Azure.",
+      metrics: [
           ["Platform", "Azure AKS + ACR"],
           ["Delivery", "Terraform + GitHub Actions"],
           ["Runtime", "FastAPI + PostgreSQL"],
           ["Observability", "Prometheus + Grafana"],
         ],
       proof:
-        "Montre une trajectoire réaliste de migration depuis une application et une base locale vers Kubernetes, l'infrastructure Azure, la CI/CD et l'observability.",
-        highlights: [
-        "Provisioning Azure Resource Group, ACR, AKS et remote Terraform state avec des modules Terraform",
-        "Push des images vers ACR et validation du déploiement AKS avec intégration AcrPull côté kubelet",
-        "Ajout d'une CI GitHub Actions, d'un check Azure OIDC et d'un workflow manuel de déploiement AKS",
-        "Déploiement kube-prometheus-stack avec métriques FastAPI exposées via /metrics et ServiceMonitor",
+        "Le dépôt montre comment les images, les accès et les métriques évoluent à chaque étape, de Kustomize en local à ACR, OIDC et Prometheus sur Azure.",
+      highlights: [
+          "Conteneurisation de FastAPI et intégration de PostgreSQL en local avec Docker Compose",
+          "Déploiement sur kind avec des overlays Kustomize, un StatefulSet PostgreSQL et un volume persistant",
+          "Création du groupe de ressources Azure, d’ACR, d’AKS et de l’état distant avec des modules Terraform",
+          "Publication des images dans ACR et vérification de l’accès AcrPull du kubelet sur AKS",
+          "Intégration continue avec GitHub Actions, contrôle de l’authentification Azure OIDC et déploiement manuel sur AKS",
+          "Déploiement de kube-prometheus-stack et collecte des métriques FastAPI via /metrics et ServiceMonitor",
       ],
       stack: sharedStacks.azureMigration,
       link: sharedProjectLinks.azureMigration,
