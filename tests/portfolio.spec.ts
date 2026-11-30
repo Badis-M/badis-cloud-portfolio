@@ -381,30 +381,29 @@ test.describe("Portfolio", () => {
     expect(socialImage.ok()).toBeTruthy();
     expect(socialImage.headers()["content-type"]).toContain("image/png");
   });
-});
-
-test("gallery cards reveal their screen in place and restore the gallery on Back", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const path of ["/", "/fr/"]) {
-    await page.goto(path);
-    const initialDocument = await page.evaluate(() => performance.timeOrigin);
-    for (const id of ["profile", "experience", "skills", "projects", "education", "contact"]) {
-      const link = page.locator(`#station-${id} a`);
-      await link.click();
-      const room = page.locator("#gallery-room");
-      await expect(room).toBeVisible();
-      await expect(room).toHaveAttribute("data-screen", id);
-      await expect(room.locator(".gallery-return")).toBeVisible();
-      await expect(room.locator(".screen-title:visible")).toHaveCSS("font-family", /Share Tech Mono/);
-      const overflow = await room.evaluate(el => el.scrollWidth - el.clientWidth);
-      expect(overflow).toBeLessThanOrEqual(1);
-      expect(await page.evaluate(() => performance.timeOrigin)).toBe(initialDocument);
-      await expect(room.locator(`section#${id}`)).toBeVisible();
-      await expect(room.locator("main > section:visible")).toHaveCount(1);
-      await page.keyboard.press("Escape");
-      await expect(room).toBeHidden();
-      await expect(link).toBeFocused();
-    }
+    test(`gallery cards reveal their screen in place and restore the gallery on Back (${path})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const initialDocument = await page.evaluate(() => performance.timeOrigin);
+      for (const id of ["profile", "experience", "skills", "projects", "education", "contact"]) {
+        const link = page.locator(`#station-${id} a`);
+        await link.click();
+        const room = page.locator("#gallery-room");
+        await expect(room).toBeVisible();
+        await expect(room).toHaveAttribute("data-screen", id);
+        await expect(room.locator(".gallery-return")).toBeVisible();
+        await expect(room.locator(".screen-title:visible")).toHaveCSS("font-family", /Share Tech Mono/);
+        const overflow = await room.evaluate(el => el.scrollWidth - el.clientWidth);
+        expect(overflow).toBeLessThanOrEqual(1);
+        expect(await page.evaluate(() => performance.timeOrigin)).toBe(initialDocument);
+        await expect(room.locator(`section#${id}`)).toBeVisible();
+        await expect(room.locator("main > section:visible")).toHaveCount(1);
+        await page.keyboard.press("Escape");
+        await expect(room).toBeHidden();
+        await expect(link).toBeFocused();
+      }
+    });
   }
 });
 
