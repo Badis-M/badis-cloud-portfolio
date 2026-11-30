@@ -74,7 +74,6 @@ export function mountGalleryReader(scene: HTMLElement) {
   }
   // After rotation the projected card no longer occupies the original rectangle.
   window.addEventListener("resize", clearTransition);
-  let pendingTouch: HTMLAnchorElement | null = null;
 
   function show(hash: string, source?: HTMLAnchorElement) {
     const target = document.getElementById(hash.slice(1));
@@ -146,17 +145,12 @@ export function mountGalleryReader(scene: HTMLElement) {
       else delete link.dataset.previewStart;
     }
   }
-  let pointer = "";
-  scene.addEventListener("pointerdown", event => { pointer = event.pointerType; });
   for (const link of cards) {
     link.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") preview(link); });
     link.addEventListener("pointerleave", event => { if (event.pointerType !== "touch") preview(null); });
     link.addEventListener("focus", () => { if (link.matches(":focus-visible")) preview(link); });
     link.addEventListener("blur", () => preview(null));
   }
-  window.addEventListener("scroll", () => {
-    if (pendingTouch) { pendingTouch = null; preview(null); }
-  }, { passive: true });
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a") : null;
@@ -165,13 +159,6 @@ export function mountGalleryReader(scene: HTMLElement) {
     if (!sectionFor(hash.slice(1))) return;
     event.preventDefault();
     const card = cards.includes(link) ? link : undefined;
-    if (card && pointer === "touch" && event.detail > 0 && pendingTouch !== card) {
-      pendingTouch = card;
-      preview(card);
-      return;
-    }
-    pendingTouch = null;
-    pointer = "";
     if (location.hash !== hash) {
       if (room.open) history.replaceState(history.state, "", hash);
       else history.pushState({ portfolioRoom: true }, "", hash);

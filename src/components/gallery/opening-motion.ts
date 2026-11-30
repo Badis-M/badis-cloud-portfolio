@@ -148,7 +148,7 @@ export function mountOpening(track: HTMLElement) {
     // Lighting advances at display cadence. Only scroll or resize moves the masks and text.
     if (layoutChanged) {
       stage.style.setProperty("--cut", `${cut * 100}%`);
-      stage.style.setProperty("--title-drift", `${titleDrift}px`);
+      sequence.style.setProperty("--title-drift", `${titleDrift}px`);
       stage.style.setProperty("--parallax", `${-height * 0.26 * smooth(0.035, 0.64, p)}px`);
       stage.toggleAttribute("data-hide-cue", p > 0.15);
       // One edge cuts the actual gallery, the outgoing copy and the projected links in viewport pixels.
@@ -173,8 +173,9 @@ export function mountOpening(track: HTMLElement) {
         "--peripheral-light",
         String(openingFold ? 4 * wipe * (1 - wipe) : 4 * reveal * (1 - reveal)),
       );
-      sequence.style.setProperty("--gallery-left", `${left}px`);
-      sequence.style.setProperty("--gallery-right", `${left - slope}px`);
+      // Keep the gallery covered between a toolbar resize and the next measured frame.
+      sequence.style.setProperty("--gallery-left", reveal > 0 ? `${left}px` : "100vh");
+      sequence.style.setProperty("--gallery-right", reveal > 0 ? `${left - slope}px` : "100vh");
       sequence.style.setProperty("--title-cut", `${height * cut}px`);
       sequence.toggleAttribute("data-overview-visible", p > 0.49 && p < 0.95);
     }
@@ -332,6 +333,7 @@ export function mountOpening(track: HTMLElement) {
       "--peripheral-light",
       "--gallery-left",
       "--gallery-right",
+      "--title-drift",
       "--title-cut",
       "--opening-entry-height",
     ])

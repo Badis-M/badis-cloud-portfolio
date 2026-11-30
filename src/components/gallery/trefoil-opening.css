@@ -1,4 +1,7 @@
 .descent-sequence {
+  /* Both scenes fill the visible window. Only their scroll distances use the stable height. */
+  --frame-height: 100vh;
+  --scroll-height: 100vh;
   --opening-type:
     "NB Architekt Std", "NB Architekt Std Regular", "NBArchitektStd-Regular", "Share Tech Mono",
     monospace;
@@ -10,21 +13,25 @@
   isolation: isolate;
   background: #090b10;
 }
+@supports (height: 100dvh) {
+  .descent-sequence {
+    --frame-height: 100dvh;
+    --scroll-height: 100svh;
+  }
+}
 .descent-sequence > .descent {
   z-index: 1;
 }
 .trefoil-opening {
-  --opening-height: 100vh;
-  --opening-height: 100svh;
   position: relative;
   z-index: 0;
   --intro-travel: 2.7;
   height: calc(
-    var(--opening-height) * (var(--intro-travel) + 1) +
-      var(--opening-entry-height, var(--opening-height))
+    var(--scroll-height) * var(--intro-travel) + var(--frame-height) +
+      var(--opening-entry-height, var(--scroll-height))
   );
   margin-bottom: calc(
-    0px - var(--opening-height) - var(--opening-entry-height, var(--opening-height))
+    0px - var(--frame-height) - var(--opening-entry-height, var(--scroll-height))
   );
   pointer-events: none;
 }
@@ -32,7 +39,7 @@
   --cut: 116.5%;
   position: sticky;
   top: 0;
-  height: var(--opening-height);
+  height: var(--frame-height);
   overflow: hidden;
   isolation: isolate;
   color: #eceee8;
@@ -100,7 +107,7 @@
   left: 50%;
   top: 50.4%;
   aspect-ratio: 1;
-  width: calc(var(--opening-height) * var(--diameter, 0.3052));
+  width: calc(var(--frame-height) * var(--diameter, 0.3052));
   transform: translate(-50%, -50%);
 }
 .trefoil-sprite {
@@ -149,7 +156,7 @@
 
 #trefoil-overview {
   position: absolute;
-  top: calc(63% - var(--opening-height) * 0.63);
+  top: calc(63% - var(--frame-height) * 0.63);
 }
 .descent-entry-content {
   display: contents;
@@ -189,7 +196,7 @@
   visibility: hidden;
   clip-path: polygon(
     0 min(var(--title-cut), var(--gallery-left)),
-    100% min(calc(var(--title-cut) - 10svh), var(--gallery-right)),
+    100% min(calc(var(--title-cut) - var(--frame-height) * 0.1), var(--gallery-right)),
     100% var(--gallery-right),
     0 var(--gallery-left)
   );
@@ -199,7 +206,7 @@
 }
 .descent-sequence[data-trefoil-handoff="opening"] {
   --fold-left: var(--title-cut);
-  --fold-right: calc(var(--title-cut) - var(--opening-height, 100svh) * 0.1);
+  --fold-right: calc(var(--title-cut) - var(--frame-height) * 0.1);
 }
 .descent-sequence[data-trefoil-handoff="reveal"] {
   --fold-left: var(--gallery-left);
@@ -298,6 +305,7 @@
 }
 .descent-sequence[data-trefoil-handoff] .descent-copy {
   position: absolute;
+  translate: 0 var(--title-drift, 0px);
   top: 50%;
   left: 73%;
   right: 4%;
@@ -378,12 +386,12 @@
   top: 100%;
 }
 .trefoil-opening[data-static] {
-  height: var(--opening-height);
+  height: var(--frame-height);
   margin-bottom: 0;
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .trefoil-opening {
-    height: var(--opening-height);
+    height: var(--frame-height);
     margin-bottom: 0;
   }
   .trefoil-stage {
@@ -395,7 +403,7 @@
   }
   .trefoil-small {
     top: 50.4% !important;
-    width: min(calc(var(--opening-height) * 0.3052), 64.85vw);
+    width: min(calc(var(--frame-height) * 0.3052), 64.85vw);
     filter: brightness(1);
     background-position: 0% 0% !important;
   }

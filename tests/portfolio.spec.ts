@@ -408,15 +408,12 @@ test("gallery cards reveal their screen in place and restore the gallery on Back
   }
 });
 
-test("mobile touch opens a card and returns to the gallery language switch", async ({ browser, baseURL }) => {
+test("the first tap opens the mobile card and Back restores the gallery language switch", async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   try {
     const page = await ctx.newPage();
     await page.goto("/fr/");
     const link = page.locator("#station-profile a");
-    await link.tap();
-    await expect(link).toHaveAttribute("data-preview", "");
-    await expect(page.locator("#gallery-room")).toBeHidden();
     await link.tap();
     await expect(page.locator("#gallery-room #profile")).toBeVisible();
     await page.locator("#gallery-room .gallery-return").tap();
@@ -424,6 +421,43 @@ test("mobile touch opens a card and returns to the gallery language switch", asy
     await page.locator(".gallery-header").getByRole("link", { name: "EN", exact: true }).tap();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("the mobile opening fills the expanded viewport and both text blocks travel together", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 412, height: 891 } });
+  try {
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Emulation.setSmallViewportHeightDifferenceOverride", { difference: 80 });
+    await page.goto("/fr/");
+    const scene = page.locator(".descent-sequence[data-trefoil-handoff]");
+    await scene.waitFor({ state: "attached" });
+    const stage = page.locator(".trefoil-stage");
+    expect(await stage.evaluate(el => Math.abs(el.clientHeight - visualViewport!.height))).toBeLessThan(2);
+
+    const moveTo = (progress: number) => stage.evaluate((el, fraction) => {
+      const track = el.closest<HTMLElement>(".trefoil-opening")!;
+      const distance = track.offsetHeight - el.clientHeight;
+      window.scrollTo({ top: scrollY + track.getBoundingClientRect().top + distance * fraction, behavior: "instant" });
+    }, progress);
+    const positions = () => scene.evaluate(el => ({
+      title: el.querySelector(".trefoil-words > div")!.getBoundingClientRect().top,
+      copy: el.querySelector(".descent-copy")!.getBoundingClientRect().top,
+    }));
+    await moveTo(.58);
+    await expect(scene).toHaveAttribute("data-trefoil-handoff", "opening");
+    const start = await positions();
+    await moveTo(.75);
+    await expect(scene).toHaveAttribute("data-trefoil-handoff", "reveal");
+    const end = await positions();
+    expect(start.title - end.title).toBeGreaterThan(30);
+    expect(Math.abs((start.title - end.title) - (start.copy - end.copy))).toBeLessThan(1.5);
+    await moveTo(.58);
+    await expect(scene).toHaveAttribute("data-trefoil-handoff", "opening");
+    expect(Math.abs((await positions()).copy - start.copy)).toBeLessThan(1.5);
   } finally {
     await ctx.close();
   }

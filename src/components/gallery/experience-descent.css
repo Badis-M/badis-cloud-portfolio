@@ -6,8 +6,6 @@
   font-display: swap;
 }
 .descent {
-  --frame-height: 100vh;
-  --frame-height: 100dvh;
   position: relative;
   isolation: isolate;
   color: #eeece6;
@@ -57,11 +55,11 @@
   display: grid;
   align-content: center;
   padding: clamp(2rem, 6.6vw, 7.5rem);
-  min-height: var(--frame-height);
+  min-height: var(--scroll-height);
   pointer-events: none;
 }
 .descent-entry {
-  min-height: var(--frame-height);
+  min-height: var(--scroll-height);
   padding-top: max(6.5rem, env(safe-area-inset-top));
   padding-bottom: 6rem;
 }
@@ -309,7 +307,7 @@
     align-content: end;
   }
   .descent-entry {
-    min-height: max(44rem, var(--frame-height));
+    min-height: max(44rem, var(--scroll-height));
   }
   .descent-copy,
   .mission-monitor {
@@ -400,7 +398,7 @@
 }
 .descent[data-world-panels] .screen-stop {
   width: 100%;
-  min-height: var(--frame-height);
+  min-height: var(--scroll-height);
   padding: 0;
 }
 .section-panel {
