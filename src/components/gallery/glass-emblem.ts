@@ -132,9 +132,9 @@ void main() {
   vec2 shift = 1.125 * framing * lens * .044;
   vec3 ink = vec3(0.);
   if (nearShot > .5) {
-    ink = inkRay(uv, shift, .018);
-    vec3 echo = inkRay(uv, shift * .25, .015);
-    ink = mix(ink, echo, .035);
+    vec3 primary = inkRay(uv, shift * 1.35, .04);
+    vec3 secondSurface = inkRay(uv, -shift * .35, .015);
+    ink = mix(primary, secondSurface, .32);
   }
 
   // Polished glass reflects a few large studio sources. Their size and placement are fixed in space.
@@ -205,6 +205,10 @@ void main() {
   vec3 bevelColor = vec3(.79,.83,.87);
   reflected += (1.-ring)*((.75+.56*grazing)*bevelColor*topLight + bottom*baseLight*.45);
 
+  // The grazing arc picks up a violet return from the second surface.
+  float returnLight = .5 + .5 * cos(2. * az - .08 * phase);
+  reflected *= .53 + .55 * returnLight;
+  rimTransmission += ring * vec3(.25, .09, .38) * pow(grazing, .8) * (.35 + .65 * returnLight);
   vec3 radiance = glass*(.32 + .44*flank) + rimTransmission + reflected;
   vec3 background = mix(darkRoom, vec3(.946,.955,.947)*transmission, ink);
   vec3 image = background * through + radiance;

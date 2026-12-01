@@ -19,7 +19,7 @@
   margin-bottom: calc(-1 * var(--frame-height));
   overflow: hidden;
   pointer-events: none;
-  background: var(--atmosphere);
+  background: var(--card-atmosphere);
 }
 .spine-canvas {
   display: block;
@@ -362,7 +362,7 @@
   z-index: -1;
   height: var(--frame-height);
   margin-bottom: calc(-1 * var(--frame-height));
-  background: var(--atmosphere);
+  background: var(--card-atmosphere);
 }
 .descent[data-world-panels] .descent-view {
   z-index: 2;

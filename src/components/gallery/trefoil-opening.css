@@ -2,6 +2,15 @@
   /* Both scenes fill the visible window. Only their scroll distances use the stable height. */
   --frame-height: 100vh;
   --scroll-height: 100vh;
+  --card-rise: 0;
+  --bounce-strength: clamp(.28, calc(.28 + (var(--card-rise) - .34) * 1.15), .88);
+  --card-atmosphere:
+    radial-gradient(
+      ellipse 38% 38% at calc(80% - 18% * var(--card-rise)) calc(83% - 31% * var(--card-rise)),
+      rgb(57 35 60 / var(--bounce-strength)), transparent 83%
+    ),
+    radial-gradient(ellipse 26% 32% at 75% 86%, rgb(26 39 48 / var(--bounce-strength)), transparent),
+    var(--atmosphere);
   --opening-type:
     "NB Architekt Std", "NB Architekt Std Regular", "NBArchitektStd-Regular", "Share Tech Mono",
     monospace;
@@ -57,10 +66,10 @@
   pointer-events: none;
 }
 .trefoil-suspension {
-  background: var(--atmosphere);
+  background: var(--card-atmosphere);
 }
 .trefoil-title-shot {
-  background: var(--atmosphere);
+  background: var(--card-atmosphere);
   clip-path: polygon(0 var(--cut), 100% calc(var(--cut) - 10%), 100% 100%, 0 100%);
 }
 .trefoil-words {
@@ -148,7 +157,7 @@
   inset: 0 0 auto;
   width: 100%;
   margin: 0;
-  background: var(--atmosphere);
+  background: var(--card-atmosphere);
   clip-path: polygon(
     0 var(--gallery-left, 130vh),
     100% var(--gallery-right, 105vh),

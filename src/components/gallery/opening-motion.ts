@@ -89,6 +89,8 @@ export function mountOpening(track: HTMLElement) {
           -track.getBoundingClientRect().top / Math.max(1, track.clientHeight - height),
         ),
       );
+      // Resolve the shared background on scroll only, including a direct jump into the gallery.
+      sequence.style.setProperty("--card-rise", progress.toFixed(4));
       layoutDirty = false;
     }
     const p = progress;
