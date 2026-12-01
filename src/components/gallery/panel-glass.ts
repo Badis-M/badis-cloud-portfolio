@@ -66,9 +66,10 @@ export function createPanelGlass(
   const ctx = surface.getContext("2d");
   if (!ctx) throw new Error("Section surface unavailable");
   const lettering = new THREE.CanvasTexture(surface);
+  // Filter coverage and ink together at oblique angles so thin strokes keep their color.
+  lettering.premultiplyAlpha = true;
   const preview = { value: 0 };
   const travel = { value: 0 };
-  const focusBlur = { value: 0 };
   const boardSize = { value: new THREE.Vector2(1.22, 1.38) };
   let engaged = false,
     changedAt = 0,
@@ -84,7 +85,7 @@ export function createPanelGlass(
     uniforms: {
       lettering: { value: lettering },
       preview,
-      travel, focusBlur, boardSize,
+      travel, boardSize,
       ink: { value: new THREE.Color(ink) },
       accent,
       ceilingNdc,
@@ -107,7 +108,7 @@ export function createPanelGlass(
     fragmentShader: `
       uniform float lightLevel, reveal; varying float belowHeader;
       uniform sampler2D lettering;
-      uniform float preview, travel, focusBlur;
+      uniform float preview, travel;
       uniform vec2 boardSize;
       uniform vec3 ink, accent;
       uniform vec2 reflection;
@@ -155,15 +156,10 @@ export function createPanelGlass(
           vec2 page = (topDown + pos * (boardSize - 1.)) / boardSize;
           page = .5 + (page - .5) / (1. + .021 * preview + .022 * travel);
           vec2 pageUV = vec2(page.x, .5 * (1. - page.y));
-          vec2 footprint = fwidth(pageUV) * vec2(1024., 1280.);
-          float mip = max(0., log2(max(1., max(footprint.x, footprint.y))));
-          vec4 softPage = textureLod(lettering, pageUV, mip + 2.1);
-          vec4 sharpPage = textureLod(lettering, pageUV, mip + log2(1. + focusBlur));
-          vec2 focus = vec2(.22, .21) + .56 * pos;
-          float lens = 1. - smoothstep(.18, 1., length((topDown - focus) / vec2(.52,.53)));
+          vec4 pageInk = texture2D(lettering, pageUV);
+          vec3 pageColor = pageInk.rgb / max(pageInk.a, .001);
           float centerShade = 1. - .79 * exp(-dot((pane - .5) / vec2(.37,.13), (pane - .5) / vec2(.37,.13)));
-          color = mix(color, pow(softPage.rgb, vec3(2.2)), softPage.a * .24 * preview * centerShade * facing);
-          color = mix(color, pow(sharpPage.rgb, vec3(2.2)), sharpPage.a * .72 * lens * preview * centerShade * facing);
+          color = mix(color, pow(pageColor, vec3(2.2)), pageInk.a * .88 * preview * centerShade * facing);
         }
         color = mix(color, vec3(.79, .84, .83), printAlpha);
         float alpha = gl_FrontFacing ? mix(plateAlpha, 1., printAlpha) : .96;
@@ -250,7 +246,6 @@ export function createPanelGlass(
       if (active) {
         const phase = Math.min(1, elapsed / 11000);
         travel.value = .5 - .5 * Math.cos(Math.PI * phase);
-        focusBlur.value = 3.8 * Math.max(0, 1 - elapsed / 1150) ** 2 + .99 * Math.sin(Math.PI * phase) ** 2;
       }
     },
     setLabel(label: string, compact: boolean) {

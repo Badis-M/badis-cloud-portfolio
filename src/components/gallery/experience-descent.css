@@ -442,8 +442,6 @@
   text-align: left;
   text-transform: none;
   letter-spacing: normal;
-  --lens-at: 24%;
-  mask-image: radial-gradient(ellipse 52% 53% at var(--lens-at) var(--lens-at), #000 18%, #000d 45%, #0008 71%, #0004);
 }
 .preview-board { position: absolute; inset: 0 auto auto 0; width: 122%; height: 138%; }
 .preview-board::after {
@@ -461,7 +459,7 @@
 
 /* The spatial renderer prints the same board inside the depth-tested surface. */
 .descent[data-world-panels] .section-panel a > span { opacity: 0; }
-.descent:not([data-world-panels]) .section-panel a[data-preview] .preview-window { opacity: .78; }
+.descent:not([data-world-panels]) .section-panel a[data-preview] .preview-window { opacity: .88; }
 @media (max-width: 649px) {
   .preview-board { width: 140%; height: 148%; }
   .preview-subject { font-size: 2.65cqw; }
@@ -469,16 +467,12 @@
   .preview-subject:first-child strong { font-size: 5.2cqw; }
   .preview-subject small { font-size: 2.15cqw; }
 }
-@property --lens-at { syntax: "<percentage>"; inherits: false; initial-value: 24%; }
 @media (prefers-reduced-motion: no-preference) {
   .descent:not([data-world-panels]) .preview-window { transition: opacity .5s ease-out; }
   .descent:not([data-world-panels]) a[data-preview] .preview-window {
     transition-duration: .85s;
-    animation: diagonal-focus 11s ease-in-out both, focus-settle 1.15s ease-out both;
   }
   .descent:not([data-world-panels]) a[data-preview] .preview-board { animation: diagonal-pan 11s ease-in-out both; }
-  @keyframes diagonal-focus { from { --lens-at: 24%; } to { --lens-at: 75%; } }
-  @keyframes focus-settle { from { filter: blur(3.8px); } to { filter: blur(0); } }
   @keyframes diagonal-pan {
     from { transform: translate(calc(-.04 * (100% - 100cqw)), calc(-.04 * (100% - 62.5cqw))) scale(1.021); }
     to { transform: translate(calc(-.96 * (100% - 100cqw)), calc(-.96 * (100% - 62.5cqw))) scale(1.043); }
