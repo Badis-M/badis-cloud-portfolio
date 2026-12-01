@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { amethystLighting, applyCrystalLighting, type CrystalLighting } from "./crystal-lighting";
 import { stationYaw } from "./section-panels";
 
 // The environment is captured once. Its azimuth is measured from the initial camera, in world space.
@@ -108,7 +109,7 @@ const mineralFunctions = `
   }
 `;
 
-export function createCrystalFinish(renderer: THREE.WebGLRenderer) {
+export function createCrystalFinish(renderer: THREE.WebGLRenderer, lighting: CrystalLighting | null = amethystLighting) {
   const environment = studioEnvironment(renderer);
   const lattice = noiseVolume();
   const bone = new THREE.MeshPhysicalMaterial({
@@ -201,6 +202,7 @@ export function createCrystalFinish(renderer: THREE.WebGLRenderer) {
         reflectedLight.directSpecular *= 1.0 + 0.60 * coverage;`,
         );
   };
+  if (lighting) applyCrystalLighting(bone, keyAzimuth, lighting);
   return {
     bone,
     dispose() {
