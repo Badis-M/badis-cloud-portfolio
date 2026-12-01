@@ -5,13 +5,9 @@
   --opening-type:
     "NB Architekt Std", "NB Architekt Std Regular", "NBArchitektStd-Regular", "Share Tech Mono",
     monospace;
-  --atmosphere:
-    radial-gradient(ellipse at 93% 5%, #071b22 0%, transparent 65%),
-    radial-gradient(ellipse at 5% 98%, #0d0818 0%, transparent 67%),
-    linear-gradient(135deg, #080d12, #090b10 54%, #101620);
   position: relative;
   isolation: isolate;
-  background: #090b10;
+  background: var(--atmosphere);
 }
 @supports (height: 100dvh) {
   .descent-sequence {
@@ -49,7 +45,6 @@
   visibility: hidden;
 }
 .trefoil-suspension,
-.trefoil-dust,
 .trefoil-threads,
 .trefoil-filaments,
 .trefoil-title-shot,
@@ -62,27 +57,7 @@
   pointer-events: none;
 }
 .trefoil-suspension {
-  background:
-    radial-gradient(ellipse 42% 56% at 51% 48%, #10202133, transparent 76%), var(--atmosphere);
-}
-.trefoil-suspension::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 32% 62% at -7% 19%, rgb(79 181 166 / 27%), transparent 88%),
-    radial-gradient(ellipse 28% 54% at 104% 83%, rgb(123 101 166 / 23%), transparent 90%);
-  opacity: var(--studio-light, 0);
-}
-.trefoil-dust {
-  background-image:
-    radial-gradient(1px 1px at 19% 67%, #a2bbb755 60%, transparent),
-    radial-gradient(1px 1px at 73% 21%, #a4bfb733 60%, transparent);
-  background-size:
-    169px 199px,
-    237px 157px;
-  transform: translateY(var(--parallax, 0px));
+  background: var(--atmosphere);
 }
 .trefoil-title-shot {
   background: var(--atmosphere);
@@ -211,18 +186,6 @@
 .descent-sequence[data-trefoil-handoff="reveal"] {
   --fold-left: var(--gallery-left);
   --fold-right: var(--gallery-right);
-}
-/* These grazing lights span both shots, so the diagonal never cuts across them. */
-.descent-sequence:is([data-trefoil-handoff="opening"], [data-trefoil-handoff="reveal"])::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 32% 44% at 0% 16%, rgb(95 151 166 / 12%), transparent 85%),
-    radial-gradient(ellipse 26% 50% at 102% 68%, rgb(104 141 151 / 8%), transparent 84%);
-  opacity: var(--peripheral-light, 0);
 }
 .trefoil-filter-defs {
   position: absolute;

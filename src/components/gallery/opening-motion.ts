@@ -149,7 +149,6 @@ export function mountOpening(track: HTMLElement) {
     if (layoutChanged) {
       stage.style.setProperty("--cut", `${cut * 100}%`);
       sequence.style.setProperty("--title-drift", `${titleDrift}px`);
-      stage.style.setProperty("--parallax", `${-height * 0.26 * smooth(0.035, 0.64, p)}px`);
       stage.toggleAttribute("data-hide-cue", p > 0.15);
       // One edge cuts the actual gallery, the outgoing copy and the projected links in viewport pixels.
       const slope = Math.max(height * 0.15, Math.min(width * 0.14, height * 0.32));
@@ -169,10 +168,6 @@ export function mountOpening(track: HTMLElement) {
           (height * (cut - 0.55) - 4) / Math.hypot(1, incline) + "px",
         );
       }
-      sequence.style.setProperty(
-        "--peripheral-light",
-        String(openingFold ? 4 * wipe * (1 - wipe) : 4 * reveal * (1 - reveal)),
-      );
       // Keep the gallery covered between a toolbar resize and the next measured frame.
       sequence.style.setProperty("--gallery-left", reveal > 0 ? `${left}px` : "100vh");
       sequence.style.setProperty("--gallery-right", reveal > 0 ? `${left - slope}px` : "100vh");
@@ -183,10 +178,6 @@ export function mountOpening(track: HTMLElement) {
       stage.style.setProperty(
         "--cue-opacity",
         String(smooth(0.55, 1.65, arrivalTime) * (1 - smooth(0.012, 0.14, p))),
-      );
-      stage.style.setProperty(
-        "--studio-light",
-        String(smooth(0.2, 1.6, arrivalTime) * (1 - smooth(0.22, 0.45, p))),
       );
     }
     if (suspended) {
@@ -330,7 +321,6 @@ export function mountOpening(track: HTMLElement) {
     sequence.removeAttribute("data-trefoil-handoff");
     sequence.removeAttribute("data-overview-visible");
     for (const key of [
-      "--peripheral-light",
       "--gallery-left",
       "--gallery-right",
       "--title-drift",

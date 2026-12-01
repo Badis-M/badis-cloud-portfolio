@@ -2,7 +2,6 @@
 import { learningPlatforms, portfolioContent, portfolioLinks } from "../../data/portfolioContent";
 import { portfolioPresentation, certifications, earlierExperiences, education } from "../../data/portfolioPresentation";
 import emblem from "./bm-glass-front.webp";
-import ScreenPreview from "./ScreenPreview.astro";
 
 interface Props { language: keyof typeof portfolioContent }
 const { language } = Astro.props;
@@ -20,7 +19,6 @@ const social = [
 ];
 ---
 <dialog open id="gallery-room" aria-label={fr ? "Écrans du portfolio" : "Portfolio screens"}>
-  <ScreenPreview language={language} screen="projects" title={page.nav.projects} foilOnly />
   <div class="room-surface">
     <button class="gallery-return" type="button" aria-label={fr ? "Retour à la galerie" : "Back to gallery"}>
       <span aria-hidden="true">←</span> {fr ? "Retour" : "Back"}

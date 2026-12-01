@@ -2,29 +2,6 @@ function enterScreen(source: HTMLElement | undefined, room: HTMLElement): Animat
   if (!source || matchMedia("(prefers-reduced-motion: reduce)").matches) return [];
   const card = source.getBoundingClientRect();
   if (!card.width || card.bottom < 0 || card.top >= innerHeight) return [];
-  if (source.getAttribute("href") === "#projects") {
-    const viewport = room.getBoundingClientRect();
-    const panel = source.closest<HTMLElement>(".section-panel");
-    const projected = panel?.closest(".descent[data-world-panels]");
-    let start = new DOMMatrix().translate(card.left, card.top).scale(card.width / viewport.width, card.height / viewport.height);
-    if (projected && panel) {
-      const top = panel.parentElement!.getBoundingClientRect().top;
-      start = new DOMMatrix().translate(0, top)
-        .multiply(new DOMMatrix(getComputedStyle(panel).transform))
-        .scale(panel.offsetWidth / viewport.width, panel.offsetHeight / viewport.height);
-    }
-    const timing: KeyframeAnimationOptions = { duration: 780, easing: "cubic-bezier(.36,.06,.22,1)", fill: "both" };
-    const foil = room.querySelector<HTMLElement>(".showcase-foil")!;
-    return [
-      room.animate([
-        { transformOrigin: "0 0", transform: start.toString(), borderRadius: "4% / 6%" },
-        { transformOrigin: "0 0", transform: "none", borderRadius: "0%" },
-      ], timing),
-      // Cross the printed cover while the thumbnail gives way to the responsive document.
-      room.animate([{ opacity: 0 }, { opacity: 1, offset: .29 }, { opacity: 1 }], timing),
-      foil.animate([{ opacity: 1 }, { opacity: .85, offset: .22 }, { opacity: 0, offset: .85 }, { opacity: 0 }], timing),
-    ];
-  }
   const surface = source.closest(".descent[data-world-panels]")?.querySelector("canvas") ?? source;
   const frame = surface.getBoundingClientRect();
   const scale = Math.max(1.65, innerWidth * 1.2 / card.width, innerHeight * 1.2 / card.height);
@@ -124,7 +101,6 @@ export function mountGalleryReader(scene: HTMLElement) {
     if (leaving) return;
     leaving = true;
     if (transition.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if (room!.dataset.screen === "projects") room!.scrollTo({ top: 0, behavior: "instant" });
       for (const animation of transition) animation.reverse();
       await Promise.allSettled(transition.map(animation => animation.finished));
     }

@@ -8,9 +8,8 @@ interface Props {
   language: "fr" | "en";
   screen: "profile" | "experience" | "skills" | "projects" | "education" | "contact";
   title: string;
-  foilOnly?: boolean;
 }
-const { language, screen, title, foilOnly } = Astro.props;
+const { language, screen, title } = Astro.props;
 const page = portfolioContent[language];
 const ui = portfolioPresentation[language];
 const academy = learningPlatforms[language];
@@ -54,7 +53,7 @@ function getSubjects(): Subject[] {
 }
 const mark = screenWordmark(title);
 ---
-{!foilOnly && <span class="preview-window" aria-hidden="true">
+<span class="preview-window" aria-hidden="true">
   <span class="preview-board">
     {getSubjects().map(subject => <span class="preview-subject">
       {subject.image && <img src={subject.image} loading="lazy" decoding="async" alt="" />}
@@ -63,7 +62,7 @@ const mark = screenWordmark(title);
       <span class="preview-copy">{subject.copy}</span>
     </span>)}
   </span>
-</span>}
+</span>
 <span class="showcase-foil" aria-hidden="true" style={`--print-width:${mark.share * 100}%`}>
   <svg viewBox={`0 -8 ${mark.width} 52`} fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="round" focusable="false">
     {mark.paths.map(({x,d}) => <path d={d} transform={`translate(${x})`} />)}
